@@ -319,7 +319,6 @@ window.KdSettingsPanel = function KdSettingsPanel({config:c}) {
         h('div',{className:'kd-set-list'},
           row('Klozdesk support','Private AI support with reviewed human handoff to support@klozdesk.com.',h('a',{href:'/support/',className:'kd-evidence-button kd-secondary kd-set-sm-btn'},'Open support'),'hgi-customer-support','blue'),
           row('Your Kloza walkthrough','Practise a task for your role. Resume or replay on this device without changing live deals.',button('Start tour',c.startTour,false,false,'kd-set-sm-btn'),'hgi-compass-01','violet'),
-          row('Getting started','Return to Today and show any unfinished practice steps.',button('Show checklist',c.showGuideList,false,false,'kd-set-sm-btn'),'hgi-task-01','green'),
           c.owner && row('Workspace setup wizard','Review industry, custom deal fields, and sign-off rules. Existing records stay safe.',button('Restart setup',c.restartSetup,false,!c.owner,'kd-set-sm-btn'),'hgi-settings-01','amber'),
           row('Team & accountability','Check role permissions, deal ownership, and audit history with your workspace owner.',button('View team',c.openTeam,false,false,'kd-set-sm-btn'),'hgi-user-group','green')
         )

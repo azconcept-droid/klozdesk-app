@@ -241,7 +241,7 @@ class Component extends DCLogic {
     this.syncUrl(false);
     await new Promise(resolve => this.setState({captures,proposals,reviewedFields,reviewHistory,workspaceDeals,fieldDefs,policy,outbound,riskSnoozes,playbook,brand,onboarding,knowledgeDocs,agentConfigs,erpWebhook,erpWhDirty:false,erpWhError:'',workspaceId:data.workspaceId,workspaceName:data.workspaceName,user:data.user,signedIn:true,
       ...(this._guideFor!==data.workspaceId+':'+data.user?.id ? {
-        journeyGate:(this.state.screen==='dashboard'||this.state.teamBusy)&&!this._pendingVerifyMilestone&&!this._pendingShareTarget?'loading':'',
+        journeyGate:'',
         personalSettings:undefined,guideMode:''
       }:{}),authError:'',saveStatus:'Saved',saveError:'',saveConflict:false,sharedUpdate:false},resolve));
     this.initGuide(data);

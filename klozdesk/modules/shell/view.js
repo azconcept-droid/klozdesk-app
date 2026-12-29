@@ -1,6 +1,6 @@
 //@ View: app shell, layout, auth form bindings, save status
       // shell
-      showAuth: !s.signedIn, showApp: s.signedIn && !s.journeyGate, showJourney: s.signedIn && !!s.journeyGate,
+      showAuth: !s.signedIn, showApp: s.signedIn, showJourney: false,
       frameH: p.frameH ? p.frameH + 'px' : '100vh',
       pos: p.pin ? 'absolute' : 'fixed',
       appH: p.pinExpand ? 'auto' : (p.frameH ? p.frameH + 'px' : '100vh'),

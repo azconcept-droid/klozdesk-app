@@ -63,17 +63,8 @@
     this._newOwner=Onboarding.shouldStart(data,data.user?.id,this.myRole()==='owner');
     this.setState({guideMode:'',guideStep:0,practiceProgress:null});
   }
-  welcomeMember(team) {
-    const s=this.state;
-    if(s.journeyGate!=='loading')return;
-    if(!team||team.workspaceId!==s.workspaceId){this.setState({journeyGate:'error'});return;}
-    try { if(/^[a-f0-9]{64}$/i.test(sessionStorage.getItem('kd-pending-invite')||''))return; } catch {}
-    if(!s.settingsLoaded||!team.role){this.setState({journeyGate:'error'});return;}
-    const p=this.guideProgress();
-    const saved=s.personalSettings?.practice?.[this.practiceSlot()]?.journey;
-    const fresh=this.myRole()==='owner'?this._newOwner:!p.seen&&!p.hidden&&!p.completed&&!p.live?.length;
-    const start=saved?saved.step!=='done':fresh;
-    this.setState({journeyGate:start&&!s.create&&s.screen==='dashboard'?'active':''});
+  welcomeMember() {
+    if(this.state.journeyGate)this.setState({journeyGate:''});
   }
   async retryJourney(){
     this.setState({journeyGate:'loading'});

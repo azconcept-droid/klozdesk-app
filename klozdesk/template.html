@@ -388,7 +388,6 @@ i[class*="hgi-"]{display:inline-flex;align-items:center;justify-content:center;l
   </div>
 </sc-if>
 
-<sc-if value="{{ showJourney }}"><x-import component-from-global-scope="KdJourney" config="{{ guideConfig }}"></x-import></sc-if>
 <sc-if value="{{ showApp }}" hint-placeholder-val="{{ true }}">
   <div ref="{{ rootRef }}" class="kd-app" style="height:{{ appH }};min-height:{{ appMinH }};position:relative;display:flex;align-items:stretch;overflow:{{ shellOv }};background:#F7F6F4">
     <div class="kd-sidebar" data-collapsed="{{ navCollapsed }}" hidden="{{ !railStatic }}" style="flex:0 0 {{ navW }};width:{{ navW }};background:var(--kd-surface);border-right:1px solid #ECEAE6;display:flex;flex-direction:column;overflow:hidden">
@@ -1190,8 +1189,6 @@ i[class*="hgi-"]{display:inline-flex;align-items:center;justify-content:center;l
                   <div><h1>Today</h1><p>{{ todaySubtitle }}</p></div>
                   <button type="button" class="kd-evidence-button day-main" sc-camel-on-click="{{ doTodayAction }}"><i aria-hidden="true" class="hgi-stroke {{ todayIcon }}"></i>{{ todayAction }}</button>
                 </header>
-                <x-import component-from-global-scope="KdFirstAction" config="{{ guideConfig }}"></x-import>
-                <x-import component-from-global-scope="KdPracticeList" config="{{ guideConfig }}"></x-import>
                 <div class="day-stats" role="group" aria-label="Today at a glance">
                   <sc-for list="{{ todayStats }}" as="stat"><div><span>{{ stat.label }}</span><strong>{{ stat.value }}</strong></div></sc-for>
                 </div>
