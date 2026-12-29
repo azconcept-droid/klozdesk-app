@@ -227,8 +227,21 @@ dialog.kd-receipt-dialog::backdrop{background:rgba(20,20,22,.48);backdrop-filter
   .kd-app .kd-main .kd-deal-controls .kd-select-trigger,
   .kd-app .kd-main .kd-deal-controls .kd-select-compact { width: 100% !important; max-width: 100% !important; }
   .kd-app .kd-main .kd-deal-controls .kd-segmented {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 4px;
     height: auto;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .kd-app .kd-main .kd-deal-controls .kd-segmented::-webkit-scrollbar { display: none; }
+  .kd-app .kd-main .kd-deal-controls .kd-segmented button {
+    flex: 0 0 auto;
+    min-height: 36px !important;
+    height: 36px !important;
+    padding: 0 12px !important;
+    white-space: nowrap;
   }
 }
