@@ -1,0 +1,43 @@
+/* Final shared spacing scale: strict uniform page gutters, flush section alignment, zero double-padding. */
+:root {
+  --kd-page-gutter: var(--scouts-space-6);
+  --kd-section-inset: var(--scouts-space-5);
+  --kd-section-gap: var(--scouts-space-6);
+  --kd-card-inset: var(--scouts-space-4);
+  --kd-item-gap: var(--scouts-space-3);
+}
+.kd-main { padding:var(--kd-page-gutter)!important; }
+.kd-content { width:100%; margin-inline:auto!important; gap:var(--kd-section-gap)!important; min-width:0; }
+.kd-content > section.kd-work,
+.kd-content > .kd-settings,
+.kd-capture,
+.kd-integrations { width:100%; margin-inline:auto!important; }
+.kd-content > section.kd-work { gap:var(--kd-section-gap); min-width:0; }
+.kd-content > .kd-work > section.kd-work {
+  padding:0!important;
+  gap:var(--kd-item-gap)!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.kd-heading { gap:var(--kd-item-gap); margin-bottom:0; }
+.kd-content :is(.kd-evidence-card,.kd-review-item) { min-width:0; }
+.kd-board { gap:var(--kd-item-gap)!important; padding:var(--scouts-space-1) 0 var(--scouts-space-4); }
+.kd-board .kd-column { padding:var(--scouts-space-2-5)!important; gap:var(--scouts-space-2-5)!important; }
+.kd-column-heading { padding:var(--scouts-space-2) var(--scouts-space-1) var(--scouts-space-1); }
+.kd-deal-list :is(.kd-work-row,.kd-deal-list-heading) { padding:var(--scouts-space-3) var(--scouts-space-4)!important; }
+.kd-room-grid,.kd-room-captures { gap:var(--kd-item-gap)!important; padding:0!important; }
+.kd-settings-panel { gap:var(--kd-section-gap); }
+.kd-setting-section { padding:0 0 var(--kd-section-gap) 0!important; }
+.kd-settings-content .kd-work { padding:0!important; }
+.kd-setting-row { gap:var(--kd-item-gap); }
+.kd-billing-plans { gap:var(--kd-item-gap); }
+.kd-capture > .kd-form { padding:var(--kd-card-inset)!important; }
+.kd-content .kd-review-item { margin-inline:0!important; }
+@media(max-width:1024px) { :root { --kd-page-gutter:var(--scouts-space-5); } }
+@media(max-width:768px) {
+  :root { --kd-page-gutter:var(--scouts-space-4); --kd-section-inset:var(--scouts-space-4); --kd-section-gap:var(--scouts-space-5); --kd-card-inset:var(--scouts-space-3-5); }
+  .kd-main { padding-bottom:calc(var(--scouts-space-20) + env(safe-area-inset-bottom))!important; }
+  .kd-heading { flex-wrap:wrap; }
+  .kd-board .kd-column { min-width:0; }
+}

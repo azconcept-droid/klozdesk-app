@@ -1,0 +1,2 @@
+- Show a provider as Connected only when real credentials exist (today only the intake link). Gmail/Outlook/HubSpot/Salesforce are per-member; WhatsApp/Zoho are one shared workspace account. Why: status must never overstate what agents can reach.
+- Provider artwork comes from hosted asset pointers in assets/integrations, bundled as INTEGRATION_LOGOS by build.mjs. Why: preserve authentic brand marks without hotlinking or icon-font substitutes.

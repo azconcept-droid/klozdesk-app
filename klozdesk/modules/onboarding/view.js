@@ -1,0 +1,23 @@
+// The same role and personal progress drive Today and Settings.
+      guideConfig:{
+        firstDeals:s.workspaceDeals.filter(d=>!d.sample&&!d.closedStatus).map(d=>({id:d.id,company:d.company,product:d.product})),
+        canTranscribe:s.settingsLoaded&&KdSettings.agentEnabled(s.workspaceSettings,'extract'),
+        onVoice:file=>this.transcribeAudioBlob(file,file.name,true),
+        previewFirst:input=>this.journeyCapture(this.state,input,input.source),
+        saveFirst:input=>this.saveFirstConversation(input),
+        reviewFirst:id=>this.go('queue',{reviewSource:id,reviewSelectedId:'',reviewQueueTab:'all'}),
+        gate:s.journeyGate,journey:s.personalSettings?.practice?.[this.practiceSlot()]?.journey,
+        currency:s.brand?.defaultCurrency||'NGN',
+        onSaveJourney:d=>this.saveJourney(d),onRetryJourney:()=>this.retryJourney(),
+        onLeaveJourney:()=>this.setState({journeyGate:''}),
+        mode:s.guideMode,step:s.guideStep,role:this.journeyRole(),progress:this.guideProgress(),
+        workspaceId:s.workspaceId,userId:s.user?.id,workspaceName:s.workspaceName||'',userName:s.user?.name||'',
+        onboarding:s.onboarding,industry:s.onboarding?.industry||'Other',templates:Workflow.templates,
+        amount:KlozRules.policyOf(s).signoffAmount,releasePolicy:KlozRules.releasePolicyOf?KlozRules.releasePolicyOf(s):'deposit-before-work',busy:s.workspaceBusy||!!this._saving,
+        onClose:()=>this.closeGuide(),onWelcome:()=>this.openGuide(),onTour:i=>this.guideNavigate(i),
+        onPass:i=>this.passPractice(i),onWork:action=>this.guideWork(action),
+        onHide:()=>this.recordGuide({hidden:true,seen:true}),
+        onFinish:(draft,skip)=>this.finishSetup(draft,skip),
+        onReferral:source=>this.myRole()==='owner'&&this.applyWorkspace(state=>({onboarding:{...state.onboarding,referralSource:source}}))
+      },
+      openGuide:()=>this.openGuide(),

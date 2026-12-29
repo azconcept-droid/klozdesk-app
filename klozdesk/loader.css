@@ -1,0 +1,41 @@
+.kd-loader {
+  position:fixed; inset:0; z-index:10000; display:grid; place-items:center;
+  background:radial-gradient(ellipse 420px 300px at 50% 46%,rgba(106,72,240,.055),transparent),var(--scouts-surface-canvas,#fff);
+  color:var(--scouts-text-primary,#211d33);
+  transition:opacity 160ms ease-out;
+}
+.kd-loader[hidden],.kd-loader button[hidden] {display:none}
+.kd-loader.is-leaving {opacity:0; pointer-events:none}
+.kd-loader-stack {
+  position:relative; display:grid; justify-items:center; gap:16px;
+  width:100%; transform:translateY(-12px);
+  font-family:'SuisseIntl',system-ui,sans-serif;
+}
+.kd-loader-mark {
+  display:block; width:clamp(60px,6vw,76px); height:auto; overflow:visible;
+  filter:drop-shadow(0 9px 8px rgba(64,34,166,.13));
+}
+.kd-loader-brand {font-size:clamp(23px,2vw,28px); line-height:1.15; font-weight:600; letter-spacing:-.046em}
+.kd-loader-detail {
+  position:absolute; top:calc(100% + 12px); width:calc(100% - 40px); text-align:center;
+  font:400 14px/1.5 'SuisseIntl',system-ui,sans-serif; color:var(--scouts-text-secondary,#625e71);
+}
+.kd-loader button {
+  margin-top:14px; min-height:44px; padding:0 20px; background:#5534c5; border:0;
+  color:white; font:inherit; font-weight:500; border-radius:10px; cursor:pointer;
+}
+@media(prefers-reduced-motion:no-preference) {
+  .kd-fold-left {animation:kd-open-left 360ms cubic-bezier(.2,.72,.18,1) both}
+  .kd-fold-base {animation:kd-open-base 390ms cubic-bezier(.2,.72,.18,1) both}
+  .kd-fold-top {transform-origin:75px 49px; animation:kd-open-top 480ms cubic-bezier(.2,.72,.18,1) both}
+  .kd-paper-light {animation:kd-reflect 2.6s 360ms infinite}
+  .kd-loader-detail {animation:kd-detail 240ms 650ms both}
+  .kd-loader:has(button:not([hidden])) .kd-paper-light {animation:none}
+}
+@keyframes kd-open-left {from{transform:translate(-14px,4px)}}
+@keyframes kd-open-base {from{transform:translate(8px,18px)}}
+@keyframes kd-open-top {from{transform:translate(5px,-10px) rotate(-9deg) scaleY(.58)}}
+@keyframes kd-reflect {0%{transform:translateX(0)} 44%,100%{transform:translateX(500px)}}
+@keyframes kd-detail {from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.kd-loader {transition:none}}
+@media(max-height:360px){.kd-loader-stack{gap:6px;transform:translateY(-44px)}.kd-loader-mark{width:42px}}

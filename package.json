@@ -1,0 +1,33 @@
+{
+  "name": "@klozdesk/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm run build:app && next dev",
+    "build": "npm run build:app && next build",
+    "build:app": "node klozdesk/build.mjs",
+    "start": "next start",
+    "lint": "eslint . --max-warnings=0",
+    "test": "jest --testPathPatterns='api' --passWithNoTests"
+  },
+  "dependencies": {
+    "next": "^15.3.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.15.3",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.24.0",
+    "eslint-config-next": "^15.3.1",
+    "jest": "^30.5.2",
+    "lottie-web": "^5.13.0",
+    "ts-jest": "^29.4.15",
+    "typescript": "^5.8.3",
+    "zod": "^4.3.6"
+  }
+}

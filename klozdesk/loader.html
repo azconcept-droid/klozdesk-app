@@ -1,0 +1,35 @@
+<div id="klozdesk-loader" class="kd-loader">
+  <div class="kd-loader-stack">
+    <svg aria-hidden="true" class="kd-loader-mark" viewBox="0 0 256 200" fill="none">
+      <defs>
+        <linearGradient id="kd-paper" x1="0" y1="0" x2=".35" y2="1">
+          <stop stop-color="#9278ff"/><stop offset=".45" stop-color="#6745f5"/><stop offset="1" stop-color="#3b28a9"/>
+        </linearGradient>
+        <linearGradient id="kd-turn" x1="0" y1=".6" x2="1" y2=".4">
+          <stop stop-color="#2d1d88"/><stop offset="1" stop-color="#7655ff"/>
+        </linearGradient>
+        <linearGradient id="kd-wing" x1=".28" y1="0" x2=".55" y2="1">
+          <stop stop-color="#795aff"/><stop offset=".48" stop-color="#5939eb"/><stop offset="1" stop-color="#412cb2"/>
+        </linearGradient>
+        <linearGradient id="kd-glint">
+          <stop stop-color="white" stop-opacity="0"/><stop offset=".6" stop-color="white" stop-opacity=".32"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+        </linearGradient>
+        <clipPath id="kd-outline"><path d="M7 38 122 4 120 36 249 0 185 88 256 146 66 199 68 169 0 189Z"/></clipPath>
+      </defs>
+      <path class="kd-fold-left" d="M7 38 122 4 112 157 0 189Z" fill="url(#kd-paper)"/>
+      <path class="kd-fold-base" d="M66 199 75 49 185 88 256 146Z" fill="url(#kd-turn)"/>
+      <g class="kd-fold-top">
+        <path d="M75 49 249 0 185 88 66 199Z" fill="url(#kd-wing)"/>
+        <path d="M75 49 249 0 76 51 66 199Z" fill="#fff" opacity=".42"/>
+      </g>
+      <g clip-path="url(#kd-outline)">
+        <path class="kd-paper-light" fill="url(#kd-glint)" d="M-160 0H-60L-120 200H-220Z"/>
+      </g>
+    </svg>
+    <span class="kd-loader-brand" aria-hidden="true">Klozdesk</span>
+    <div class="kd-loader-detail">
+      <div class="kd-loader-message" role="status" aria-live="polite">Opening Klozdesk</div>
+      <button type="button" hidden>Reload</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,275 @@
+/* Klozdesk Motion System — Scouts token-driven, compositor-only, calm B2B motion.
+   All spatial animations opt in via prefers-reduced-motion: no-preference so reduced-motion
+   users keep crisp static final states and non-spatial color/border feedback. */
+
+:root {
+  interpolate-size: allow-keywords;
+}
+
+/* Smooth intrinsic height for native <details> accordions (progressive enhancement) */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.kd-context-facts, .kd-decision-evidence, .kd-handover-details, .kd-team-code)::details-content {
+    block-size: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+      block-size var(--scouts-motion-duration-transition) var(--scouts-motion-easing-enter),
+      opacity var(--scouts-motion-duration-feedback) var(--scouts-motion-easing-standard),
+      content-visibility var(--scouts-motion-duration-transition);
+    transition-behavior: allow-discrete;
+  }
+  :is(.kd-context-facts, .kd-decision-evidence, .kd-handover-details, .kd-team-code)[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
+/* Keyframes (compositor-only: opacity + transform) */
+@keyframes kdFadeOnly {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes kdViewEnter {
+  from { opacity: 0; transform: translateY(var(--scouts-motion-distance-enter)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes kdSubtleFade {
+  from { opacity: 0; transform: translateY(var(--scouts-motion-distance-nudge)); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes kdScrimIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes kdModalIn {
+  from { opacity: 0; transform: translateY(var(--scouts-motion-distance-enter)) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes kdDrawerRightIn {
+  from { opacity: 0; transform: translateX(var(--scouts-motion-distance-sheet)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes kdDrawerLeftIn {
+  from { opacity: 0; transform: translateX(calc(var(--scouts-motion-distance-sheet) * -1)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes kdPopoverIn {
+  from { opacity: 0; transform: translateY(var(--scouts-motion-distance-nudge)) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes kdToastIn {
+  from { opacity: 0; transform: translate(-50%, var(--scouts-motion-distance-enter)); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. Route heading & Deal Room tab transitions (never animate <section.kd-work> itself so position:fixed drawers/scrims stay above topbar) */
+  .kd-content > section.kd-work > .kd-heading {
+    animation: kdFadeOnly var(--scouts-motion-duration-feedback) var(--scouts-motion-easing-standard) both;
+  }
+
+  #deal-work-panel > section,
+  #deal-work-panel > div {
+    animation: kdViewEnter var(--scouts-motion-duration-transition) var(--scouts-motion-easing-enter) both;
+  }
+
+  /* 2. Modals & Scrims */
+  .kd-modal-scrim,
+  .kd-drawer-scrim,
+  .kd-int-backdrop,
+  .kd-notif-scrim {
+    animation: kdScrimIn var(--scouts-motion-duration-feedback) var(--scouts-motion-easing-standard) both;
+  }
+
+  .kd-modal {
+    animation: kdModalIn var(--scouts-motion-duration-transition) var(--scouts-motion-easing-enter) both;
+    transform-origin: center center;
+  }
+
+  /* 3. Slide-over Drawers */
+  .kd-drawer,
+  .kd-int-drawer {
+    animation: kdDrawerRightIn var(--scouts-motion-duration-overlay) var(--scouts-motion-easing-enter) both;
+  }
+
+  .kd-mobile-drawer {
+    animation: kdDrawerLeftIn var(--scouts-motion-duration-overlay) var(--scouts-motion-easing-enter) both;
+  }
+
+  /* 4. Popovers, Menus, Dropdowns & Ask Kloza */
+  .kd-notif-panel,
+  .kd-add-menu,
+  .kd-select-panel,
+  .kd-select-menu,
+  .kd-kloza-panel {
+    animation: kdPopoverIn var(--scouts-motion-duration-feedback) var(--scouts-motion-easing-enter) both;
+    transform-origin: top right;
+  }
+
+  .kd-kloza-panel {
+    transform-origin: bottom right;
+  }
+
+  .kd-kloza-turn,
+  .kd-stage-panel,
+  .kd-kloza-nudge,
+  .kd-kloza-inline-draft,
+  .kd-kloza-scope-card {
+    animation: kdSubtleFade var(--scouts-motion-duration-transition) var(--scouts-motion-easing-enter) both;
+  }
+
+  /* 5. Inline expandable panels & Toast */
+  .kd-battle-card,
+  .kd-handover-brief,
+  .kd-room-reassign {
+    animation: kdSubtleFade var(--scouts-motion-duration-transition) var(--scouts-motion-easing-enter) both;
+  }
+
+  .kd-toast {
+    animation: kdToastIn var(--scouts-motion-duration-transition) var(--scouts-motion-easing-enter) both;
+  }
+
+  /* 6. Calm Tactile Hover & Press Micro-Interactions */
+  .kd-health-metric,
+  .kd-deal-tile,
+  .kd-team-summary > div {
+    transition:
+      transform var(--scouts-motion-duration-feedback) var(--scouts-motion-easing-standard),
+      border-color var(--scouts-motion-duration-feedback) var(--scouts-motion-easing-standard),
+      box-shadow var(--scouts-motion-duration-feedback) var(--scouts-motion-easing-standard);
+  }
+
+  .kd-health-metric:hover,
+  .kd-deal-tile:hover {
+    transform: translateY(-1px);
+  }
+
+  .kd-health-metric:active,
+  .kd-deal-tile:active {
+    transform: translateY(0) scale(0.992);
+  }
+
+  /* Tactile button press feedback */
+  button:not(:disabled):active {
+    transition-duration: var(--scouts-motion-duration-instant);
+  }
+
+  .kd-primary:not(:disabled):active,
+  .kd-evidence-button:not(:disabled):active,
+  .kd-kloza-decision-btn:not(:disabled):active,
+  .kd-kloza-fab:not(:disabled):active {
+    transform: scale(0.985);
+  }
+
+  /* Subtle forward arrow nudge on interactive list rows */
+  :is(.kd-work-row, .kd-int-row, .kd-kloza-card, .kd-kloza-brief-item) i.hgi-arrow-right-01 {
+    transition: transform var(--scouts-motion-duration-feedback) var(--scouts-motion-easing-standard);
+  }
+
+  :is(.kd-work-row, .kd-int-row, .kd-kloza-card, .kd-kloza-brief-item):hover i.hgi-arrow-right-01 {
+    transform: translateX(2px);
+  }
+
+  /* Smooth Ask Kloza floating launcher hover lift */
+  .kd-kloza-fab {
+    transition:
+      transform var(--scouts-motion-duration-feedback) var(--scouts-motion-easing-standard),
+      box-shadow var(--scouts-motion-duration-feedback) var(--scouts-motion-easing-standard),
+      opacity var(--scouts-motion-duration-feedback) var(--scouts-motion-easing-standard);
+  }
+
+  .kd-kloza-fab:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Smooth sidebar navigation active indicator & hover */
+  .kd-nav-item,
+  .kd-room-tabs button,
+  .kd-stage-track button {
+    transition:
+      background-color var(--scouts-motion-duration-feedback) var(--scouts-motion-easing-standard),
+      border-color var(--scouts-motion-duration-feedback) var(--scouts-motion-easing-standard),
+      color var(--scouts-motion-duration-feedback) var(--scouts-motion-easing-standard),
+      box-shadow var(--scouts-motion-duration-feedback) var(--scouts-motion-easing-standard),
+      transform var(--scouts-motion-duration-instant) var(--scouts-motion-easing-standard);
+  }
+}
+
+/* ── Scouts Skeleton Loader Primitives ── */
+@keyframes kdSkelShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.kd-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.kd-skel {
+  display: block;
+  border-radius: 6px;
+  background-color: var(--scouts-surface-sunken, #f3f3f4);
+  background-image: linear-gradient(
+    90deg,
+    var(--scouts-surface-sunken, #f3f3f4) 0%,
+    #e9e9ec 45%,
+    var(--scouts-surface-sunken, #f3f3f4) 90%
+  );
+  background-size: 200% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kd-skel {
+    animation: kdSkelShimmer 1.5s var(--scouts-motion-easing-standard, ease-in-out) infinite;
+  }
+}
+
+.kd-skel-title { height: 18px; width: 168px; border-radius: 6px; }
+.kd-skel-label { height: 12px; width: 112px; border-radius: 4px; margin-bottom: 8px; }
+.kd-skel-line { height: 13px; border-radius: 5px; }
+.kd-skel-w-sm { width: 34%; }
+.kd-skel-w-md { width: 58%; }
+.kd-skel-w-lg { width: 82%; }
+.kd-skel-w-full { width: 100%; }
+.kd-skel-input { height: 40px; width: 100%; border-radius: var(--scouts-radius-field, 8px); }
+.kd-skel-textarea { height: 84px; width: 100%; border-radius: var(--scouts-radius-field, 8px); }
+.kd-skel-btn { height: 38px; width: 136px; border-radius: var(--scouts-radius-control, 8px); }
+.kd-skel-pill { height: 24px; width: 76px; border-radius: 999px; flex: none; }
+.kd-skel-switch { height: 24px; width: 42px; border-radius: 999px; flex: none; }
+.kd-skel-banner { height: 46px; width: 100%; border-radius: var(--scouts-radius-field, 8px); }
+.kd-skel-field { display: flex; flex-direction: column; }
+.kd-skel-stack { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+.kd-skel-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--scouts-line-subtle, #e4e4e7);
+  border-radius: var(--scouts-radius-card, 12px);
+  background: var(--scouts-surface-canvas, #ffffff);
+}
+.kd-skel-usage-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--scouts-line-subtle, #e4e4e7);
+  border-radius: var(--scouts-radius-field, 8px);
+  background: var(--scouts-surface-canvas, #ffffff);
+}

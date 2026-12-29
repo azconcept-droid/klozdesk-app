@@ -1,0 +1,3 @@
+# Agent presentation
+- Keep character choice personal and workspace/member-scoped on the device; it never changes saved deal data or permissions. Why: teammates can choose independently without altering agent behaviour.
+- Use the uploaded pack through asset pointers and the standalone Lottie light player; load only visible states, pause offscreen/reduced-motion playback, and derive states from real activity. Why: characters add personality without implying background execution.

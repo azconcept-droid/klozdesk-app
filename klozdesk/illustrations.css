@@ -1,0 +1,44 @@
+/* Decorative status art. The adjacent copy always carries the meaning. */
+.kd-art[aria-hidden] {
+  --art-size: 120px;
+  display: inline-block;
+  width: var(--art-size);
+  max-width: 100%;
+  height: calc(var(--art-size) * .86);
+  flex: none;
+  background: var(--art-image) center / contain no-repeat;
+  vertical-align: middle;
+  pointer-events: none;
+}
+.kd-art.kd-art-spot { display:block; margin:0 auto 8px; }
+.kd-art.kd-art-small { --art-size:76px; display:block; margin:0 auto 4px; }
+.kd-art.kd-art-inline { --art-size:46px; margin-inline-end:8px; }
+.kd-art.kd-art-mini { --art-size:34px; }
+.kd-art.kd-art-intro { --art-size:108px; display:block; margin:0 auto; }
+.kd-art.kd-art-alert { --art-size:38px; margin-inline-end:6px; }
+.kd-art.kd-art-recording { --art-size:48px; height:30px; }
+.kd-kloza-hero .kd-art { --art-size:96px; margin-bottom:8px; }
+.kg-panel > header strong .kd-art { border:0; border-radius:0; background:var(--art-image) center / contain no-repeat; }
+.kd-art-label { display:flex; align-items:center; gap:8px; }
+.kd-art-label .kd-art { margin:0; }
+.kd-art-label h2 { margin:0; }
+.kd-art-empty { text-align:center; }
+.kd-art-empty h2,.kd-art-empty h3 { margin:0 0 6px; }
+.kd-notif-empty .kd-art { margin-bottom:6px; }
+.kd-art-empty .kd-evidence-button { margin-top:12px; }
+.kd-review-empty .kd-art { margin-bottom:0; }
+@media(max-width:768px){
+  .kd-art.kd-art-spot { --art-size:96px; }
+  .kd-art.kd-art-small { --art-size:62px; }
+  .kd-art.kd-art-inline { --art-size:40px; }
+  .kd-art.kd-art-intro,.kd-kloza-hero .kd-art { --art-size:76px; }
+  .kd-art.kd-art-alert { --art-size:32px; }
+  .kd-art-empty { padding:24px 14px; }
+}
+@media(max-height:650px) {
+  .kg-panel .kd-art-intro,.kd-kloza-hero .kd-art { --art-size:54px; }
+}
+@media(prefers-reduced-motion:no-preference){
+  .kd-art-recording,.kd-art-working {animation:kd-art-pulse 1.8s ease-in-out infinite;}
+  @keyframes kd-art-pulse {50%{transform:translateY(-2px);opacity:.82}}
+}

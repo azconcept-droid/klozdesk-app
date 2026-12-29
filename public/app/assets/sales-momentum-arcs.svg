@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="1200" viewBox="0 0 896 1200" fill="none">
+  <defs>
+    <radialGradient id="arcsBg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(706 350) rotate(130) scale(790 750)">
+      <stop offset="0" stop-color="#34265E" stop-opacity="0.94"/>
+      <stop offset="0.46" stop-color="#181426"/>
+      <stop offset="1" stop-color="#08070C"/>
+    </radialGradient>
+    <radialGradient id="arcsFloor" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(540 1060) rotate(-90) scale(560 420)">
+      <stop offset="0" stop-color="#7C5BFF" stop-opacity="0.26"/>
+      <stop offset="0.52" stop-color="#4A2F9E" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#0B0A12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arcsRing" x1="120" y1="1280" x2="812" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5B3BC4" stop-opacity="0.05"/>
+      <stop offset="0.4" stop-color="#8B5CF6" stop-opacity="0.4"/>
+      <stop offset="0.76" stop-color="#C4B5FD" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#F1EBFF" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="arcsBeam" x1="250" y1="1090" x2="814" y2="286" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5B3BC4" stop-opacity="0.1"/>
+      <stop offset="0.34" stop-color="#8B5CF6" stop-opacity="0.76"/>
+      <stop offset="0.74" stop-color="#C4B5FD"/>
+      <stop offset="1" stop-color="#F1EBFF"/>
+    </linearGradient>
+    <linearGradient id="arcsBar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4F0FF" stop-opacity="0.62"/>
+      <stop offset="0.4" stop-color="#C4B5FD" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="arcsGrid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C4B5FD" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#C4B5FD" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#C4B5FD" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="arcsNode" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(814 286) scale(34)">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.34" stop-color="#EDE7FF"/>
+      <stop offset="0.72" stop-color="#B59CFB"/>
+      <stop offset="1" stop-color="#7C5BFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="arcsGlowSoft" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+    <filter id="arcsGlowWide" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="42"/>
+    </filter>
+    <filter id="arcsGlowTight" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="arcsGrain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.045"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="896" height="1200" fill="url(#arcsBg)"/>
+  <rect width="896" height="1200" fill="url(#arcsFloor)"/>
+
+  <!-- calm measurement grid -->
+  <g opacity="0.5">
+    <path d="M0 300H896M0 480H896M0 660H896M0 840H896M0 1020H896" stroke="url(#arcsGrid)" stroke-width="1"/>
+    <path d="M180 0V1200M360 0V1200M540 0V1200M720 0V1200" stroke="url(#arcsGrid)" stroke-width="1" opacity="0.5"/>
+  </g>
+
+  <!-- concentric momentum arcs radiating from the origin of the climb -->
+  <g>
+    <circle cx="110" cy="1290" r="560" stroke="url(#arcsRing)" stroke-opacity="0.3" stroke-width="1.4"/>
+    <circle cx="110" cy="1290" r="720" stroke="url(#arcsRing)" stroke-opacity="0.2" stroke-width="1.2" stroke-dasharray="3 12"/>
+    <circle cx="110" cy="1290" r="900" stroke="url(#arcsRing)" stroke-opacity="0.13" stroke-width="1.1"/>
+    <circle cx="110" cy="1290" r="1080" stroke="url(#arcsRing)" stroke-opacity="0.07" stroke-width="1" stroke-dasharray="1 15"/>
+  </g>
+
+  <!-- ambient halo behind the sweep -->
+  <ellipse cx="620" cy="520" rx="300" ry="330" fill="#7C5BFF" opacity="0.1" filter="url(#arcsGlowWide)"/>
+  <ellipse cx="760" cy="320" rx="140" ry="140" fill="#C4B5FD" opacity="0.12" filter="url(#arcsGlowWide)"/>
+
+  <!-- ascending light bars: short at the base, long as momentum builds -->
+  <g>
+    <rect x="315" y="1022" width="30" height="62" rx="15" fill="url(#arcsBar)" opacity="0.55"/>
+    <rect x="397" y="950" width="30" height="84" rx="15" fill="url(#arcsBar)" opacity="0.6"/>
+    <rect x="479" y="866" width="30" height="112" rx="15" fill="url(#arcsBar)" opacity="0.66"/>
+    <rect x="561" y="772" width="30" height="148" rx="15" fill="url(#arcsBar)" opacity="0.72"/>
+    <rect x="643" y="664" width="30" height="196" rx="15" fill="url(#arcsBar)" opacity="0.8"/>
+    <rect x="725" y="540" width="30" height="252" rx="15" fill="url(#arcsBar)" opacity="0.88"/>
+    <rect x="791" y="400" width="30" height="312" rx="15" fill="url(#arcsBar)" opacity="0.95"/>
+  </g>
+
+  <!-- leading momentum curve -->
+  <path d="M250 1090C420 1042 556 906 662 726C736 598 786 436 814 286"
+        stroke="#8B5CF6" stroke-width="26" stroke-linecap="round" opacity="0.22" filter="url(#arcsGlowWide)"/>
+  <path d="M250 1090C420 1042 556 906 662 726C736 598 786 436 814 286"
+        stroke="url(#arcsBeam)" stroke-width="10" stroke-linecap="round" opacity="0.5" filter="url(#arcsGlowSoft)"/>
+  <path d="M250 1090C420 1042 556 906 662 726C736 598 786 436 814 286"
+        stroke="url(#arcsBeam)" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M250 1090C420 1042 556 906 662 726C736 598 786 436 814 286"
+        stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- secondary flow echoes -->
+  <path d="M196 1136C372 1086 510 946 616 766C690 638 742 484 776 330"
+        stroke="#8B5CF6" stroke-width="1.3" stroke-dasharray="2 13" stroke-linecap="round" opacity="0.4"/>
+  <path d="M306 1044C452 992 592 852 700 664C768 546 816 402 846 260"
+        stroke="#C4B5FD" stroke-width="1" stroke-dasharray="1 16" stroke-linecap="round" opacity="0.26"/>
+
+  <!-- deal nodes riding the curve -->
+  <g>
+    <circle cx="500" cy="916" r="24" fill="#8B5CF6" opacity="0.2" filter="url(#arcsGlowSoft)"/>
+    <circle cx="500" cy="916" r="7" fill="#EDE7FF"/>
+    <circle cx="500" cy="916" r="15" stroke="#C4B5FD" stroke-opacity="0.36" stroke-width="1.1"/>
+
+    <circle cx="648" cy="748" r="28" fill="#8B5CF6" opacity="0.2" filter="url(#arcsGlowSoft)"/>
+    <circle cx="648" cy="748" r="7.5" fill="#EDE7FF"/>
+    <circle cx="648" cy="748" r="17" stroke="#C4B5FD" stroke-opacity="0.4" stroke-width="1.1"/>
+
+    <circle cx="766" cy="470" r="32" fill="#A78BFA" opacity="0.2" filter="url(#arcsGlowSoft)"/>
+    <circle cx="766" cy="470" r="8" fill="#EDE7FF"/>
+    <circle cx="766" cy="470" r="20" stroke="#C4B5FD" stroke-opacity="0.42" stroke-width="1.2"/>
+  </g>
+
+  <!-- verified milestone at the crest -->
+  <circle cx="814" cy="286" r="58" fill="#C4B5FD" opacity="0.22" filter="url(#arcsGlowWide)"/>
+  <circle cx="814" cy="286" r="37" stroke="#E9E2FF" stroke-opacity="0.4" stroke-width="1.3"/>
+  <circle cx="814" cy="286" r="32" fill="#171225" fill-opacity="0.85" stroke="#C4B5FD" stroke-opacity="0.72" stroke-width="1.7"/>
+  <path d="M799 286L810 297L831 273" stroke="#F4F0FF" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g opacity="0.4">
+    <circle cx="814" cy="286" r="80" stroke="#C4B5FD" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 10"/>
+    <circle cx="814" cy="286" r="120" stroke="#C4B5FD" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="1 14"/>
+    <circle cx="814" cy="286" r="166" stroke="#C4B5FD" stroke-opacity="0.07" stroke-width="1"/>
+  </g>
+
+  <!-- floor glow -->
+  <ellipse cx="540" cy="1108" rx="330" ry="46" fill="#8B5CF6" opacity="0.16" filter="url(#arcsGlowSoft)"/>
+  <path d="M260 1114H860" stroke="#C4B5FD" stroke-opacity="0.13" stroke-width="1"/>
+
+  <!-- ambient particles and fine streaks -->
+  <g fill="#E8E1FF">
+    <circle cx="360" cy="820" r="1.8" opacity="0.5"/>
+    <circle cx="430" cy="960" r="1.5" opacity="0.4"/>
+    <circle cx="560" cy="860" r="1.4" opacity="0.46"/>
+    <circle cx="690" cy="330" r="1.9" opacity="0.62"/>
+    <circle cx="748" cy="372" r="1.4" opacity="0.46"/>
+    <circle cx="860" cy="470" r="1.6" opacity="0.42"/>
+    <circle cx="470" cy="640" r="1.3" opacity="0.32"/>
+    <circle cx="620" cy="560" r="1.5" opacity="0.38"/>
+  </g>
+  <path d="M700 712C736 648 772 566 796 486" stroke="#C4B5FD" stroke-opacity="0.13" stroke-width="1"/>
+  <path d="M520 966C556 914 582 866 606 812" stroke="#C4B5FD" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- depth vignette and grain -->
+  <rect width="896" height="1200" fill="url(#arcsBg)" opacity="0.18"/>
+  <rect width="896" height="1200" filter="url(#arcsGrain)" opacity="0.7"/>
+</svg>

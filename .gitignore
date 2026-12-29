@@ -1,0 +1,12 @@
+
+# local adapter state
+.data/
+node_modules/
+dist/
+.next/
+coverage/
+.env
+.env.local
+*.log
+*.tsbuildinfo
+api/src/generated/

@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="1200" viewBox="0 0 896 1200" fill="none">
+  <defs>
+    <radialGradient id="bgB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(700 390) rotate(128) scale(820 760)">
+      <stop offset="0" stop-color="#2E2354" stop-opacity="0.96"/>
+      <stop offset="0.46" stop-color="#161223"/>
+      <stop offset="1" stop-color="#08070C"/>
+    </radialGradient>
+    <radialGradient id="funnelBloom" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(600 640) rotate(90) scale(340 330)">
+      <stop offset="0" stop-color="#8B5CF6" stop-opacity="0.24"/>
+      <stop offset="0.55" stop-color="#4A2F9E" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#0B0A12" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="beamBloom" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(820 248) rotate(90) scale(210 210)">
+      <stop offset="0" stop-color="#C4B5FD" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#C4B5FD" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="coneFront" x1="600" y1="450" x2="600" y2="770" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C4B5FD" stop-opacity="0.28"/>
+      <stop offset="0.38" stop-color="#8B5CF6" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#2A1F49" stop-opacity="0.03"/>
+    </linearGradient>
+    <linearGradient id="coneEdge" x1="380" y1="450" x2="820" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E8E1FF" stop-opacity="0.5"/>
+      <stop offset="0.5" stop-color="#A78BFA" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="rimStroke" x1="380" y1="450" x2="820" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8B5CF6" stop-opacity="0.15"/>
+      <stop offset="0.45" stop-color="#E4DBFF" stop-opacity="0.78"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="beamStroke" x1="600" y1="770" x2="824" y2="246" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7C5BFF" stop-opacity="0.08"/>
+      <stop offset="0.32" stop-color="#8B5CF6" stop-opacity="0.7"/>
+      <stop offset="0.72" stop-color="#C4B5FD"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="streamFade" x1="600" y1="430" x2="600" y2="770" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E9E2FF" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#D8CCFF" stop-opacity="0.42"/>
+      <stop offset="0.82" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gridFadeB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C4B5FD" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#C4B5FD" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#C4B5FD" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="orbFill" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(600 760) scale(38)">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.34" stop-color="#EDE7FF"/>
+      <stop offset="0.72" stop-color="#B59CFB"/>
+      <stop offset="1" stop-color="#7C5BFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="bGlowSoft" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="bGlowWide" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="40"/>
+    </filter>
+    <filter id="bGlowTight" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="bGrain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.04"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="896" height="1200" fill="url(#bgB)"/>
+  <rect width="896" height="1200" fill="url(#funnelBloom)"/>
+  <rect width="896" height="1200" fill="url(#beamBloom)"/>
+
+  <!-- measurement grid -->
+  <g opacity="0.5">
+    <path d="M0 300H896M0 480H896M0 660H896M0 840H896M0 1020H896" stroke="url(#gridFadeB)" stroke-width="1"/>
+    <path d="M180 0V1200M360 0V1200M540 0V1200M720 0V1200" stroke="url(#gridFadeB)" stroke-width="1" opacity="0.5"/>
+  </g>
+
+  <!-- focus rings behind the funnel -->
+  <g opacity="0.45">
+    <circle cx="600" cy="620" r="300" stroke="#C4B5FD" stroke-opacity="0.08" stroke-width="1"/>
+    <circle cx="600" cy="620" r="370" stroke="#C4B5FD" stroke-opacity="0.05" stroke-width="1" stroke-dasharray="2 15"/>
+  </g>
+
+  <!-- sales funnel: wide entry, converging toward conversion -->
+  <ellipse cx="600" cy="452" rx="220" ry="58" fill="#0E0C17" fill-opacity="0.48" stroke="#C4B5FD" stroke-opacity="0.22" stroke-width="1.2"/>
+  <ellipse cx="600" cy="452" rx="188" ry="42" stroke="#C4B5FD" stroke-opacity="0.12" stroke-width="1"/>
+  <path d="M380 452C380 492 478 514 600 514C722 514 820 492 820 452L600 762Z" fill="url(#coneFront)"/>
+  <path d="M380 452C380 492 478 514 600 514C722 514 820 492 820 452" stroke="url(#rimStroke)" stroke-width="1.8"/>
+  <path d="M380 452L600 762L820 452" stroke="url(#coneEdge)" stroke-width="1.7" stroke-linejoin="round"/>
+  <path d="M600 514V762" stroke="#E9E2FF" stroke-opacity="0.09" stroke-width="1"/>
+  <path d="M460 466C470 500 526 520 600 520" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+  <path d="M740 468C730 502 674 520 600 520" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1"/>
+
+  <!-- inner funnel depth -->
+  <path d="M430 466C438 492 510 506 600 506C690 506 762 492 770 466L600 730Z" stroke="#C4B5FD" stroke-opacity="0.1" stroke-width="1" fill="none"/>
+
+  <!-- leads flowing into the funnel -->
+  <g fill="#E9E2FF">
+    <circle cx="470" cy="410" r="2.4" opacity="0.62"/>
+    <circle cx="518" cy="430" r="1.7" opacity="0.5"/>
+    <circle cx="660" cy="418" r="2.1" opacity="0.56"/>
+    <circle cx="714" cy="438" r="1.6" opacity="0.46"/>
+    <circle cx="558" cy="470" r="1.5" opacity="0.58"/>
+    <circle cx="622" cy="486" r="1.8" opacity="0.64"/>
+  </g>
+  <path d="M470 414C520 442 560 490 588 552" stroke="#C4B5FD" stroke-width="1" stroke-opacity="0.24" stroke-dasharray="1 8"/>
+  <path d="M714 442C670 476 636 516 614 566" stroke="#C4B5FD" stroke-width="1" stroke-opacity="0.2" stroke-dasharray="1 8"/>
+
+  <!-- converging conversion stream -->
+  <path d="M600 500V744" stroke="url(#streamFade)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M600 512V744" stroke="#FFFFFF" stroke-opacity="0.34" stroke-width="5" filter="url(#bGlowSoft)"/>
+  <path d="M566 500C578 556 588 632 598 742" stroke="#C4B5FD" stroke-width="1" stroke-opacity="0.18" stroke-dasharray="1 9"/>
+  <path d="M634 500C622 556 612 632 602 742" stroke="#C4B5FD" stroke-width="1" stroke-opacity="0.18" stroke-dasharray="1 9"/>
+
+  <!-- conversion point -->
+  <circle cx="600" cy="760" r="46" fill="#B59CFB" opacity="0.3" filter="url(#bGlowWide)"/>
+  <circle cx="600" cy="760" r="23" fill="#8B5CF6" opacity="0.4" filter="url(#bGlowSoft)"/>
+  <circle cx="600" cy="760" r="9" fill="url(#orbFill)"/>
+  <circle cx="600" cy="760" r="17" stroke="#E9E2FF" stroke-opacity="0.44" stroke-width="1.2"/>
+
+  <!-- converted revenue climbing toward a verified outcome -->
+  <path d="M600 760C710 706 748 570 776 456C796 378 812 306 822 250"
+        stroke="url(#beamStroke)" stroke-width="26" stroke-linecap="round" opacity="0.34" filter="url(#bGlowWide)"/>
+  <path d="M600 760C710 706 748 570 776 456C796 378 812 306 822 250"
+        stroke="url(#beamStroke)" stroke-width="10" stroke-linecap="round" opacity="0.5" filter="url(#bGlowSoft)"/>
+  <path d="M600 760C710 706 748 570 776 456C796 378 812 306 822 250"
+        stroke="url(#beamStroke)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M600 760C710 706 748 570 776 456C796 378 812 306 822 250"
+        stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- pipeline checkpoints along the growth curve -->
+  <g>
+    <circle cx="700" cy="638" r="24" fill="#8B5CF6" opacity="0.2" filter="url(#bGlowSoft)"/>
+    <circle cx="700" cy="638" r="6" fill="#EDE7FF"/>
+    <circle cx="700" cy="638" r="13" stroke="#C4B5FD" stroke-opacity="0.38" stroke-width="1.1"/>
+
+    <circle cx="768" cy="470" r="26" fill="#8B5CF6" opacity="0.2" filter="url(#bGlowSoft)"/>
+    <circle cx="768" cy="470" r="6.5" fill="#EDE7FF"/>
+    <circle cx="768" cy="470" r="15" stroke="#C4B5FD" stroke-opacity="0.4" stroke-width="1.1"/>
+  </g>
+
+  <!-- verified outcome -->
+  <circle cx="822" cy="250" r="60" fill="#C4B5FD" opacity="0.22" filter="url(#bGlowWide)"/>
+  <circle cx="822" cy="250" r="38" stroke="#E9E2FF" stroke-opacity="0.4" stroke-width="1.3"/>
+  <circle cx="822" cy="250" r="33" fill="#171225" fill-opacity="0.86" stroke="#C4B5FD" stroke-opacity="0.72" stroke-width="1.7"/>
+  <path d="M807 250L818 261L839 237" stroke="#F4F0FF" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g opacity="0.4">
+    <circle cx="822" cy="250" r="82" stroke="#C4B5FD" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 10"/>
+    <circle cx="822" cy="250" r="124" stroke="#C4B5FD" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="1 14"/>
+  </g>
+
+  <!-- outcome orbit / trust halo -->
+  <ellipse cx="706" cy="552" rx="286" ry="264" stroke="#C4B5FD" stroke-opacity="0.09" stroke-width="1" transform="rotate(-28 706 552)"/>
+  <ellipse cx="706" cy="552" rx="348" ry="322" stroke="#C4B5FD" stroke-opacity="0.045" stroke-width="1" transform="rotate(-28 706 552)" stroke-dasharray="2 16"/>
+
+  <!-- floor glow -->
+  <ellipse cx="600" cy="1014" rx="310" ry="54" fill="#7C5BFF" opacity="0.14" filter="url(#bGlowWide)"/>
+  <path d="M300 1022H890" stroke="#C4B5FD" stroke-opacity="0.12" stroke-width="1"/>
+
+  <!-- ambient particles -->
+  <g fill="#E8E1FF">
+    <circle cx="330" cy="790" r="1.8" opacity="0.5"/>
+    <circle cx="392" cy="932" r="1.5" opacity="0.38"/>
+    <circle cx="536" cy="832" r="1.4" opacity="0.46"/>
+    <circle cx="686" cy="300" r="1.8" opacity="0.6"/>
+    <circle cx="752" cy="340" r="1.4" opacity="0.46"/>
+    <circle cx="860" cy="460" r="1.6" opacity="0.4"/>
+    <circle cx="486" cy="620" r="1.4" opacity="0.3"/>
+  </g>
+
+  <!-- fine spark streaks -->
+  <path d="M760 700C786 646 804 588 816 528" stroke="#C4B5FD" stroke-opacity="0.13" stroke-width="1"/>
+  <path d="M516 892C548 850 570 816 588 780" stroke="#C4B5FD" stroke-opacity="0.14" stroke-width="1"/>
+
+  <!-- vignette and grain -->
+  <rect width="896" height="1200" fill="url(#bgB)" opacity="0.18"/>
+  <rect width="896" height="1200" filter="url(#bGrain)" opacity="0.7"/>
+</svg>
