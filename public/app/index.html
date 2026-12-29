@@ -4087,7 +4087,9 @@ dialog.kd-receipt-dialog::backdrop{background:rgba(20,20,22,.48);backdrop-filter
 .day-stats>div+div {border-left:1px solid var(--scouts-line-subtle)}
 .day-stats span {font-size:13px;color:var(--scouts-text-secondary)}
 .kd-work.kd-today .day-stats strong {font-size:clamp(18px,1.55vw,26px)!important;font-weight:600!important;letter-spacing:-.025em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.day-disclose,.day-history summary {background:transparent;color:var(--scouts-tone-violet-on-soft);cursor:pointer;text-align:left;font:inherit;font-size:14px;min-height:44px;padding:10px 0;border:0}
+.day-disclose,.day-history summary {display:inline-flex;align-items:center;gap:6px;align-self:flex-start;width:fit-content;background:transparent;color:var(--scouts-text-secondary);cursor:pointer;text-align:left;font:inherit;font-size:13.5px;font-weight:500;min-height:36px;padding:6px 10px;border:0;border-radius:6px;transition:background-color 150ms ease,color 150ms ease}
+.day-disclose:hover,.day-history summary:hover {background:var(--scouts-surface-hover);color:var(--scouts-text-primary)}
+.kd-health>.day-disclose {margin-left:-10px}
 .day-history .kd-activity-split {grid-template-columns:minmax(0,1fr)}
 .day-schedule .kd-work-row {justify-content:space-between;flex-wrap:wrap}
 .day-schedule h2,.kd-today .kd-row h2 {font-size:18px;font-weight:600;margin:0}
