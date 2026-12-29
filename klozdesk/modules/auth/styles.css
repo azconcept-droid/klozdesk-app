@@ -233,12 +233,17 @@
   padding: clamp(24px, 4vh, 48px) clamp(30px, 3vw, 60px);
   color: white;
   background:
+    radial-gradient(
+      ellipse 85% 48% at 18% 0%,
+      rgba(110, 63, 243, 0.44),
+      transparent 68%
+    ),
     linear-gradient(
       180deg,
-      #16121af0,
-      #251b2622 33%,
-      transparent 42%,
-      #130d1c80
+      rgba(20, 12, 46, 0.92) 0%,
+      rgba(28, 17, 62, 0.62) 24%,
+      rgba(22, 16, 40, 0.06) 46%,
+      rgba(15, 11, 28, 0.78) 100%
     ),
     url("assets/client-meeting.webp") 42% top / cover;
   min-height: max(600px, 40vw);
@@ -246,6 +251,7 @@
 .entry aside strong {
   font-size: 12px;
   letter-spacing: 0.14em;
+  color: #c9b6ff;
 }
 .entry h2 {
   font-size: clamp(34px, min(3.3vw, 5vh), 60px);
@@ -255,26 +261,34 @@
   margin: 10px 0 8px;
   font-weight: 580;
   text-wrap: balance;
+  text-shadow: 0 2px 16px rgba(12, 8, 28, 0.35);
 }
 .entry aside p {
   max-width: 39ch;
   font-size: 17px;
+  color: rgba(255, 255, 255, 0.88);
 }
 .entry section {
-  background: #fffffffa;
-  color: #1b1822;
+  background: rgba(18, 14, 32, 0.62);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 20px;
   padding: 20px 24px;
-  box-shadow: 0 16px 54px #17092330;
+  box-shadow:
+    0 20px 56px rgba(10, 6, 22, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
   width: min(100%, 388px);
   align-self: flex-end;
   font-size: 14px;
 }
 .entry section b {
-  color: #673cc7;
+  color: #c9b6ff;
 }
 .entry section small {
   margin: 0;
+  color: rgba(255, 255, 255, 0.62);
 }
 .entry section p,
 .entry h3 {
@@ -282,12 +296,14 @@
   line-height: 1.35;
   letter-spacing: -0.025em;
   margin: 12px 0;
+  color: #ffffff;
 }
 .entry-item {
   display: flex;
   gap: 11px;
   align-items: center;
   padding: 5px 0;
+  color: rgba(255, 255, 255, 0.9);
 }
 .entry-item:before {
   content: "";
@@ -295,17 +311,21 @@
   height: 8px;
   flex: none;
   border-radius: 50%;
-  background: var(--kd-primary, #6e3ff3);
+  background: #9d7bff;
+  box-shadow: 0 0 0 3px rgba(157, 123, 255, 0.22);
 }
 .entry-item + .entry-item:before {
   background: var(--kd-status-pending, #fa7319);
+  box-shadow: 0 0 0 3px rgba(250, 115, 25, 0.22);
 }
 .entry-item + .entry-item + .entry-item:before {
   background: var(--kd-status-success, #1fc16b);
+  box-shadow: 0 0 0 3px rgba(31, 193, 107, 0.22);
 }
 .entry section > small {
   margin-top: 12px;
-  color: #6340bc;
+  color: #c9b6ff;
+  font-weight: 500;
 }
 @media (max-width: 950px) {
   .entry {
