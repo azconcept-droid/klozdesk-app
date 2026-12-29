@@ -5366,29 +5366,29 @@ body:has(:is(.kd-modal-scrim,.kd-settings-sidebar[data-expanded=true],.kd-notif-
 .entry aside {
   margin: 16px 16px 16px 0;
   border-radius: 24px;
-  padding: clamp(30px, 4vw, 74px);
+  padding: clamp(24px, 4vh, 48px) clamp(30px, 3vw, 60px);
   color: white;
   background:
     linear-gradient(
       180deg,
       #16121af0,
-      #251b2655 37%,
-      transparent 59%,
+      #251b2622 33%,
+      transparent 42%,
       #130d1c80
     ),
-    url("assets/rep-portrait-hd.jpg") center 24% / cover;
-  min-height: 600px;
+    url("assets/client-meeting.webp") 42% top / cover;
+  min-height: max(600px, 40vw);
 }
 .entry aside strong {
   font-size: 12px;
   letter-spacing: 0.14em;
 }
 .entry h2 {
-  font-size: clamp(38px, 3.65vw, 68px);
+  font-size: clamp(34px, min(3.3vw, 5vh), 60px);
   line-height: 1.04;
   letter-spacing: -0.042em;
   max-width: 14ch;
-  margin: 18px 0 12px;
+  margin: 10px 0 8px;
   font-weight: 580;
   text-wrap: balance;
 }
@@ -5542,6 +5542,10 @@ body:has(:is(.kd-modal-scrim,.kd-settings-sidebar[data-expanded=true],.kd-notif-
   .entry h2 {
     font-size: 40px;
   }
+}
+
+@media (max-height: 890px), (max-width: 1190px) {
+  .entry aside > div > p { display: none; }
 }
 </style><link rel="icon" href="assets/klozdesk-icon-brand.png"><link rel="manifest" href="assets/manifest.webmanifest"></head>
 <body><div id="klozdesk-loader" class="kd-loader">
