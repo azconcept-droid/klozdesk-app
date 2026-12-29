@@ -5174,6 +5174,375 @@ body:has(:is(.kd-modal-scrim,.kd-settings-sidebar[data-expanded=true],.kd-notif-
 .kj-conversation,.kj-conversation label,.kj-conversation input,.kj-conversation select{min-width:0;max-width:100%}
 .kj-check blockquote{overflow-wrap:anywhere}
 @media(max-width:800px){.kj-conversation input,.kj-conversation select{font-size:16px}}
+.entry {
+  display: grid;
+  grid-template-columns: 45fr 55fr;
+  background: #fcfbfa;
+  color: #19181d;
+  min-height: 100dvh;
+  line-height: 1.5;
+  height: 100dvh;
+  overflow: auto;
+}
+.entry main,
+.entry aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-width: 0;
+}
+.entry main {
+  padding: clamp(22px, 3vw, 56px);
+  padding-bottom: 24px;
+}
+.entry header,
+.entry footer,
+.entry-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.entry header {
+  justify-content: start;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.6px;
+}
+.entry header img {
+  border-radius: 10px;
+}
+.entry footer,
+.entry small {
+  font-size: 13px;
+  color: #66626f;
+}
+.entry form {
+  width: 100%;
+  max-width: 412px;
+  margin: auto;
+}
+.entry-art {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  margin: 0 0 12px -6px;
+}
+.entry[data-mode="signin"] .entry-art {
+  display: none;
+}
+.entry h1,
+.entry h2,
+.entry h3,
+.entry p {
+  margin: 0;
+}
+.entry h1 {
+  font-size: clamp(29px, 3vw, 36px);
+  line-height: 1.16;
+  letter-spacing: -0.04em;
+  font-weight: 630;
+}
+.entry form p {
+  font-size: 16px;
+  color: #635f6b;
+  margin: 9px 0 26px;
+  overflow-wrap: anywhere;
+}
+.entry label {
+  display: block;
+  font-size: 14px;
+  font-weight: 550;
+}
+.entry form > label,
+.entry form > .entry-line {
+  margin-top: 18px;
+}
+.entry input {
+  display: block;
+  width: 100%;
+  height: 52px;
+  border: 1px solid #d9d6de;
+  background: white;
+  color: #17161c;
+  box-shadow: 0 2px 3px #21143806;
+  border-radius: 12px;
+  padding: 0 15px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  margin-top: 7px;
+}
+.entry input:focus {
+  outline: 0;
+  border-color: #7955da;
+  box-shadow: 0 0 0 3px #7955da21;
+}
+.entry button,
+.entry a {
+  font: inherit;
+  color: #5b38bf;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font-weight: 550;
+}
+.entry button:focus-visible,
+.entry a:focus-visible {
+  outline: 3px solid #9875ed;
+  outline-offset: 3px;
+}
+.entry button:hover,
+.entry a:hover {
+  text-decoration: underline;
+}
+.entry-line button,
+.entry-switch {
+  font-size: 14px;
+}
+.entry-secret {
+  position: relative;
+}
+.entry-secret input {
+  padding-right: 52px;
+}
+.entry-secret button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 50px;
+  height: 52px;
+  font-size: 20px;
+  color: #696475;
+}
+.entry small {
+  display: block;
+  margin-top: 6px;
+}
+.entry-feedback {
+  min-height: 26px;
+  color: #ac282e;
+  font-size: 14px;
+  padding: 3px 0;
+}
+.entry [data-invalid="name"] input[name="name"],
+.entry [data-invalid="email"] input[name="email"],
+.entry [data-invalid="password"] input[name="password"] {
+  border-color: #bf4343;
+}
+.entry button[type="submit"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 12px;
+  background: #171619;
+  color: white;
+  height: 52px;
+  width: 100%;
+  font-size: 16px;
+  box-shadow: 0 4px 9px #20142716;
+  transition: background 0.2s;
+  text-decoration: none;
+}
+.entry button[type="submit"]:hover {
+  background: #39295a;
+}
+.entry button:disabled {
+  opacity: 0.68;
+  cursor: wait;
+}
+.entry-switch {
+  margin-top: 15px;
+  text-align: center;
+  color: #615d69;
+}
+.entry-switch button {
+  margin: 0 4px;
+  min-height: 44px;
+}
+.entry aside {
+  margin: 16px 16px 16px 0;
+  border-radius: 24px;
+  padding: clamp(30px, 4vw, 74px);
+  color: white;
+  background:
+    linear-gradient(
+      180deg,
+      #16121af0,
+      #251b2655 37%,
+      transparent 59%,
+      #130d1c80
+    ),
+    url("assets/rep-portrait-hd.jpg") center 24% / cover;
+  min-height: 600px;
+}
+.entry aside strong {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+.entry h2 {
+  font-size: clamp(38px, 3.65vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -0.042em;
+  max-width: 14ch;
+  margin: 18px 0 12px;
+  font-weight: 580;
+  text-wrap: balance;
+}
+.entry aside p {
+  max-width: 39ch;
+  font-size: 17px;
+}
+.entry section {
+  background: #fffffffa;
+  color: #1b1822;
+  border-radius: 20px;
+  padding: 20px 24px;
+  box-shadow: 0 16px 54px #17092330;
+  width: min(100%, 388px);
+  align-self: flex-end;
+  font-size: 14px;
+}
+.entry section b {
+  color: #673cc7;
+}
+.entry section small {
+  margin: 0;
+}
+.entry section p,
+.entry h3 {
+  font-size: 18px;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  margin: 12px 0;
+}
+.entry-item {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  padding: 5px 0;
+}
+.entry-item:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: #8252e3;
+}
+.entry-item + .entry-item:before {
+  background: #e59e33;
+}
+.entry-item + .entry-item + .entry-item:before {
+  background: #24a478;
+}
+.entry section > small {
+  margin-top: 12px;
+  color: #6340bc;
+}
+@media (max-width: 950px) {
+  .entry {
+    display: block;
+  }
+  .entry aside {
+    display: none;
+  }
+  .entry main {
+    min-height: 100%;
+    max-width: 570px;
+    margin: auto;
+    gap: 26px;
+  }
+  .entry-art {
+    width: 58px;
+    height: 58px;
+  }
+  .entry .entry-line button {
+    padding: 11px 0;
+    margin: -11px 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .entry section,
+  .entry h1,
+  .entry-art {
+    animation: entry-arrive 0.38s ease-out;
+  }
+  .entry[data-mode="signup"] :is(section, h1) {
+    animation: entry-next 0.36s ease-out;
+  }
+  .entry button[type="submit"]:disabled span {
+    animation: entry-wait 0.7s alternate infinite;
+  }
+}
+@keyframes entry-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes entry-next {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes entry-wait {
+  to {
+    transform: translateX(5px);
+  }
+}
+.entry footer {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.entry .entry-legal {
+  text-align: center;
+  margin: 12px auto 0;
+  max-width: 360px;
+}
+.entry .entry-legal + .entry-switch {
+  margin-top: 4px;
+}
+.entry input:focus-visible {
+  border-color: #7955da !important;
+  box-shadow: 0 0 0 3px #7955da21 !important;
+}
+@media (max-height: 900px) {
+  .entry[data-mode="signup"] main {
+    padding-block: 18px;
+    gap: 16px;
+  }
+  .entry[data-mode="signup"] .entry-art {
+    height: 52px;
+    width: 52px;
+    margin-bottom: 4px;
+  }
+  .entry[data-mode="signup"] form p {
+    margin: 6px 0 14px;
+  }
+  .entry[data-mode="signup"] form > label,
+  .entry[data-mode="signup"] form > .entry-line {
+    margin-top: 12px;
+  }
+  .entry[data-mode="signup"] .entry-switch {
+    margin-top: 2px;
+  }
+}
+@media (max-height: 790px) and (min-width: 951px) {
+  .entry[data-mode="signup"] .entry-art {
+    display: none;
+  }
+  .entry aside {
+    padding-block: 32px;
+  }
+  .entry h2 {
+    font-size: 40px;
+  }
+}
 </style><link rel="icon" href="assets/klozdesk-icon-brand.png"><link rel="manifest" href="assets/manifest.webmanifest"></head>
 <body><div id="klozdesk-loader" class="kd-loader">
   <div class="kd-loader-stack">
@@ -5593,131 +5962,53 @@ i[class*="hgi-"]{display:inline-flex;align-items:center;justify-content:center;l
 <style>button:focus-visible,a:focus-visible{outline:2px solid rgba(20,20,22,.24);outline-offset:2px}</style></helmet>
 
 <sc-if value="{{ showAuth }}" hint-placeholder-val="{{ false }}">
-  <div ref="{{ rootRef }}" class="kd-auth kd-auth-editorial" style="min-height:{{ frameH }}">
-    <div class="kd-auth-panel">
-      <header class="kd-auth-topbar">
-        <div class="kd-auth-brand">
-          <div class="kd-brand-mark" style="background-image:url(&quot;assets/klozdesk-icon-brand.png&quot;)"></div>
-          <div class="kd-auth-brand-copy">
-            <strong>Klozdesk</strong>
-            <span>The Deal Brain</span>
+  <div ref="{{ rootRef }}" class="entry" data-mode="{{ auth.mode }}">
+    <main>
+      <header><img src="assets/klozdesk-icon-brand.png" alt="" width="36" height="36">Klozdesk</header>
+      <form sc-camel-on-submit="{{ auth.submit }}" data-invalid="{{ auth.field }}">
+        <img class="entry-art" src="{{ auth.art }}" alt="">
+        <h1 aria-live="polite">{{ auth.title }}</h1>
+        <p>{{ auth.sub }}</p>
+        <sc-if value="{{ auth.invite }}"><p>Use the email address your teammate invited.</p></sc-if>
+        <sc-if value="{{ authNotice }}"><p role="status">{{ authNotice }}</p></sc-if>
+        <sc-if value="{{ auth.signup }}"><label>Full name<input name="name" autocomplete="name" placeholder="Amaka Okafor" value="{{ authName }}" sc-camel-on-change="{{ onAuthName }}"></label></sc-if>
+        <sc-if value="{{ auth.showEmail }}"><label>Work email<input name="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@company.com" value="{{ authEmail }}" sc-camel-on-change="{{ onAuthEmail }}"></label></sc-if>
+        <sc-if value="{{ auth.showPass }}">
+          <div class="entry-line"><label for="entry-pass">Password</label>
+            <sc-if value="{{ auth.signin }}"><button type="button" sc-camel-on-click="{{ auth.forgot }}">Forgot password?</button></sc-if>
           </div>
-        </div>
-        <div class="kd-auth-top-switch">
-          <span>{{ auth.footNote }}</span>
-          <button type="button" sc-camel-on-click="{{ auth.footAction }}">{{ auth.footCta }}</button>
-        </div>
-      </header>
-
-      <div class="kd-auth-center">
-        <div class="kd-auth-card">
-          <div class="kd-auth-heading">
-            <h1>{{ auth.title }}</h1>
-            <p>{{ auth.sub }}</p>
+          <div class="entry-secret">
+            <input id="entry-pass" type="{{ auth.passType }}" name="password" aria-label="Password" autocomplete="{{ auth.passAuto }}" value="{{ authPassword }}" sc-camel-on-change="{{ onAuthPassword }}" placeholder="{{ auth.passHint }}">
+            <button type="button" aria-label="{{ auth.passLabel }}" sc-camel-on-click="{{ auth.togglePass }}"><i class="hgi-stroke {{ auth.passIcon }}" aria-hidden="true"></i></button>
           </div>
-          <div class="kd-auth-form">
-            <sc-if value="{{ authError }}"><p role="alert" class="kd-auth-alert kd-auth-alert-error">{{ authError }}</p></sc-if>
-            <sc-if value="{{ authNotice }}"><p role="status" class="kd-auth-alert kd-auth-alert-ok">{{ authNotice }}</p></sc-if>
-            <sc-if value="{{ auth.showName }}" hint-placeholder-val="{{ false }}">
-              <label class="kd-auth-field">
-                <span>Full name</span>
-                <input type="text" name="name" autocomplete="name" aria-label="Full name" value="{{ authName }}" sc-camel-on-change="{{ onAuthName }}" placeholder="e.g. Amaka Okafor">
-              </label>
-            </sc-if>
-            <sc-if value="{{ auth.showEmail }}" hint-placeholder-val="{{ true }}">
-              <label class="kd-auth-field">
-                <span class="kd-auth-field-row"><span>Work email</span><sc-if value="{{ auth.lastUsed }}" hint-placeholder-val="{{ false }}"><span class="kd-last-used"><span class="kd-last-used-dot"></span>Last used</span></sc-if></span>
-                <input type="text" name="email" autocomplete="username email" inputmode="email" autocapitalize="none" spellcheck="false" aria-label="Work email" value="{{ authEmail }}" sc-camel-on-change="{{ onAuthEmail }}" placeholder="name@company.com">
-              </label>
-            </sc-if>
-            <sc-if value="{{ auth.showPass }}" hint-placeholder-val="{{ false }}">
-              <div class="kd-auth-field">
-                <div class="kd-auth-field-row">
-                  <span>Password</span>
-                  <sc-if value="{{ auth.isSignin }}" hint-placeholder-val="{{ false }}">
-                    <button type="button" class="kd-auth-inline-link" sc-camel-on-click="{{ goForgot }}">Forgot password?</button>
-                  </sc-if>
-                </div>
-                <div class="kd-pass-field">
-                  <input type="{{ auth.passType }}" name="password" autocomplete="{{ auth.passAuto }}" class="kd-pass-input" aria-label="Password" value="{{ authPassword }}" sc-camel-on-change="{{ onAuthPassword }}" placeholder="{{ auth.passHint }}">
-                  <button type="button" class="kd-pass-toggle" aria-label="{{ auth.passLabel }}" aria-pressed="{{ auth.passVisible }}" title="{{ auth.passLabel }}" sc-camel-on-click="{{ auth.togglePass }}"><i class="hgi-stroke {{ auth.passIcon }}" aria-hidden="true"></i></button>
-                </div>
-              </div>
-            </sc-if>
-            <button type="button" class="kd-auth-submit" disabled="{{ authBusy }}" sc-camel-on-click="{{ auth.submit }}"><span>{{ auth.cta }}</span><i class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></i></button>
-            <sc-if value="{{ auth.isSignin }}" hint-placeholder-val="{{ false }}">
-              <div class="kd-auth-divider"><span>or</span></div>
-              <div class="kd-auth-sso-stack">
-                <button type="button" class="kd-auth-sso-btn" sc-camel-on-click="{{ unavailableAuth }}"><i class="hgi-stroke hgi-mail-01" aria-hidden="true"></i><span>Continue with Google Workspace</span></button>
-                <button type="button" class="kd-auth-sso-btn" sc-camel-on-click="{{ unavailableAuth }}"><i class="hgi-stroke hgi-building-03" aria-hidden="true"></i><span>Continue with Microsoft 365</span></button>
-              </div>
-            </sc-if>
-          </div>
-        </div>
-      </div>
-
-      <footer class="kd-auth-footer">
-        <span>© 2026 Klozdesk</span>
-        <div class="kd-auth-footer-links">
-          <a href="/support/">Support</a>
-          <span class="kd-auth-status-pill"><i class="kd-auth-status-dot" aria-hidden="true"></i>All systems normal</span>
-        </div>
-      </footer>
-    </div>
-
-    <sc-if value="{{ wide }}" hint-placeholder-val="{{ false }}">
-      <div class="kd-auth-stage">
-        <div class="kd-auth-story">
-          <div class="kd-auth-story-top">
-            <span class="kd-auth-story-eyebrow"><i class="hgi-stroke hgi-sparkles" aria-hidden="true"></i>Meet Kloza</span>
-            <h2 class="kd-auth-title">Your pipeline, verified before your first call.</h2>
-            <p class="kd-auth-story-sub">Kloza reads every debrief, email, and voice note, then surfaces the exact deal updates waiting for your sign-off today.</p>
-          </div>
-
-          <div class="kd-auth-showcase">
-            <div class="kd-auth-prompt-row">
-              <span class="kd-auth-prompt-pill">What needs my sign-off today?</span>
-            </div>
-            <div class="kd-auth-kloza-reply">
-              <span class="kd-art kd-art-suggesting kd-art-mini" aria-hidden="true"></span>
-              <p>₦85M on Apex Industrial and 2 deals missing next actions. Nothing changes on any deal until you approve.</p>
-            </div>
-            <div class="kd-auth-brief-card">
-              <div class="kd-auth-brief-head"><i class="hgi-stroke hgi-sparkles" aria-hidden="true"></i><span>TODAY'S BRIEFING · 08:30</span></div>
-              <div class="kd-auth-brief-list">
-                <div class="kd-auth-brief-row">
-                  <span class="kd-auth-brief-num kd-brief-num-rose">1</span>
-                  <div><strong>Apex Industrial Ltd</strong><span>₦85M quote · awaiting manager sign-off</span></div>
-                </div>
-                <div class="kd-auth-brief-row">
-                  <span class="kd-auth-brief-num kd-brief-num-amber">2</span>
-                  <div><strong>Kano Agro Mills</strong><span>Missing next action · 4 days silent</span></div>
-                </div>
-                <div class="kd-auth-brief-row">
-                  <span class="kd-auth-brief-num kd-brief-num-green">3</span>
-                  <div><strong>Lekki Cold Chain</strong><span>Proposal ready · budget &amp; timeline confirmed</span></div>
-                </div>
-              </div>
-            </div>
-            <div class="kd-auth-kpi-row">
-              <div class="kd-auth-kpi-card">
-                <span class="kd-auth-kpi-label">VERIFIED PIPELINE</span>
-                <div class="kd-auth-kpi-val"><strong>₦148M</strong><span class="kd-kpi-pos">100% source-linked</span></div>
-                <div class="kd-auth-kpi-bar"><span></span></div>
-              </div>
-              <div class="kd-auth-kpi-card">
-                <span class="kd-auth-kpi-label">REVIEW DISCIPLINE</span>
-                <div class="kd-auth-kpi-val"><strong>100%</strong><span class="kd-kpi-violet">human sign-off</span></div>
-                <div class="kd-auth-kpi-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-hi"></i></div>
-              </div>
-            </div>
-            <div class="kd-auth-assurance">
-              <span>Evidence-led</span><span>Human sign-off</span><span>Audit trail</span><span>Private workspace</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </sc-if>
+          <sc-if value="{{ auth.hint }}"><small>Use at least 8 characters.</small></sc-if>
+        </sc-if>
+        <div class="entry-feedback" role="alert">{{ auth.error }}</div>
+        <button type="submit" disabled="{{ authBusy }}">{{ auth.cta }} <span aria-hidden="true">→</span></button>
+        <sc-if value="{{ auth.signup }}"><small class="entry-legal">By creating an account, you agree to the <a href="https://klozdesk.com/legal/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a> and acknowledge the <a href="https://klozdesk.com/legal/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</small></sc-if>
+        <div class="entry-switch">{{ auth.footNote }} <button type="button" disabled="{{ authBusy }}" sc-camel-on-click="{{ auth.footAction }}">{{ auth.footCta }}</button>
+        <sc-if value="{{ auth.sent }}"><button type="button" sc-camel-on-click="{{ auth.back }}">Back to sign in</button></sc-if></div>
+      </form>
+      <footer>© 2026 Klozdesk<a href="https://klozdesk.com/legal/privacy-policy/">Privacy</a><a href="https://klozdesk.com/legal/terms-of-service/">Terms</a><a href="/support/">Support</a></footer>
+    </main>
+    <aside aria-label="Example Kloza briefing">
+      <div><strong>✦　MEET KLOZA</strong><h2>{{ auth.headline }}</h2><p>{{ auth.caption }}</p></div>
+      <section>
+        <div class="entry-line"><b>✦　Kloza</b><small>Example</small></div>
+        <sc-if value="{{ auth.signup }}">
+          <p>“They agreed to ₦85 million. Send the revised proposal by Thursday.”</p>
+          <div class="entry-item">Deal value · ₦85,000,000</div>
+          <div class="entry-item">Send revised proposal · Thursday</div>
+          <small>Ready for your review</small>
+        </sc-if>
+        <sc-if value="{{ !auth.signup }}">
+          <h3>Good morning, Amaka</h3>
+          <div class="entry-item">₦85M proposal awaiting approval</div>
+          <div class="entry-item">2 clients expecting a follow-up</div>
+          <div class="entry-item">1 deal ready to close</div>
+        </sc-if>
+      </section>
+    </aside>
   </div>
 </sc-if>
 
@@ -57068,7 +57359,7 @@ class Component extends DCLogic {
       await this.applyLoadedWorkspace(data);
       await this.loadTeam();
       await this.redeemPendingInvite();
-    } catch (error) { this.setState({authError:error.message === 'Sign in to access your workspace.' ? '' : error.message}); }
+    } catch (error) { this.setState({authError:error.status === 401 || /^(unauthorized|Sign in to access your workspace.)$/i.test(error.message) ? '' : 'We couldn’t open your workspace. Please sign in again.'}); }
   }
   async applyLoadedWorkspace(data) {
     if(this.state.workspaceId!==data.workspaceId){this._settingsDirty=false;this.setState({settingsLoaded:false,workspaceSettings:undefined,settingsError:'',emailOpen:false,emailTo:'',emailName:'',emailError:'',emailBaseline:null});}
@@ -57115,44 +57406,52 @@ class Component extends DCLogic {
     if (hash.get('type') === 'recovery' && hash.get('access_token') && hash.get('refresh_token')) {
       this._recovery = {accessToken:hash.get('access_token'),refreshToken:hash.get('refresh_token')};
       history.replaceState(null,'',location.pathname + location.search);
-      this.setState({authScreen:'reset',signedIn:false});
+      this.setState({authScreen:'reset',signedIn:false,authError:'',authPassword:'',authPassVisible:false});
     } else if (hash.get('error_description')) {
       history.replaceState(null,'',location.pathname + location.search);
-      this.setState({authError:hash.get('error_description') + '. Request a new link.',authScreen:'forgot'});
+      this.setState({authError:'This link is invalid or has expired. Request a new link.',authScreen:'forgot'});
     }
+  }
+  authMessage(error) {
+    if (error.status === 429) return 'Too many attempts. Please wait a few minutes and try again.';
+    if (/fetch|network|offline/i.test(error.message)) return 'Check your connection and try again.';
+    if (this.state.authScreen === 'signin' && (error.status === 401 || /unauthorized|invalid credentials/i.test(error.message))) return 'Check your email and password and try again.';
+    if (this.state.authScreen === 'signup' && /already|exists/i.test(error.message)) return 'Try signing in or use another work email.';
+    if (this.state.authScreen === 'reset') return 'We couldn’t reset your password. Request a fresh link from sign in.';
+    return 'We couldn’t complete your request. Please try again shortly.';
   }
   async requestReset() {
     if (this.state.authBusy) return;
-    this.setState({authBusy:true,authError:'',authNotice:''});
+    this.setState({authBusy:true,authField:'',authError:'',authNotice:''});
     try {
       await this.request('/api/password-reset','POST',{email:this.state.authEmail});
-      this.setState({authNotice:'If an account exists for that email, a reset link is on its way. Check your inbox and spam folder.'});
-    } catch (error) { this.setState({authError:error.message}); }
+      this.setState({authScreen:'sent',authNotice:this.state.authScreen==='sent'?'Reset link requested again.':''});
+    } catch (error) { this.setState({authError:this.authMessage(error)}); }
     finally { this.setState({authBusy:false}); }
   }
   async saveNewPassword() {
     if (this.state.authBusy || !this._recovery) return;
-    this.setState({authBusy:true,authError:''});
+    this.setState({authBusy:true,authField:'',authError:''});
     try {
       await this.request('/api/password-update','POST',{...this._recovery,password:this.state.authPassword});
       this._recovery = null;
       this.setState({authPassword:'',authNotice:'',authScreen:'signin',authPassVisible:false});
       await this.restoreWorkspace();
       this.flash('Password updated');
-    } catch (error) { this.setState({authError:error.message}); }
+    } catch (error) { this.setState({authError:this.authMessage(error)}); }
     finally { this.setState({authBusy:false}); }
   }
   async authenticate() {
     if (this.state.authBusy) return;
-    this.setState({authBusy:true,authError:''});
+    this.setState({authBusy:true,authField:'',authError:''});
     try {
       const result = await this.request(this.state.authScreen === 'signup' ? '/api/signup' : '/api/login','POST',{email:this.state.authEmail,password:this.state.authPassword,name:this.state.authName});
       this.setState({authPassword:''});
-      if (result && result.pending) { this.setState({authError:result.error,authScreen:'signin'}); return; }
+      if (result && result.pending) { this.setState({authError:'',authScreen:'verify',authPassVisible:false}); return; }
       try { localStorage.setItem('kd-last-auth','email'); } catch (e) {}
       this.setState({lastAuthMethod:'email'});
       await this.restoreWorkspace();
-    } catch (error) { this.setState({authError:error.message}); }
+    } catch (error) { this.setState({authError:this.authMessage(error)}); }
     finally { this.setState({authBusy:false}); }
   }
   startOAuth(provider) {
@@ -60850,38 +61149,61 @@ class Component extends DCLogic {
       goRoster: () => this.go('roster'),
       signOut: () => this.logout(),
       stream: STREAM.map(x => Object.assign({}, x, { dot: this.tone(x.st).solid, agentFg: this.tone(x.tone).fg })),
-      // auth
-      auth: Object.assign((() => {
-        const k = s.authScreen;
-        const enter = () => this.authenticate();
-        if (k === 'signup') return { title:'Create your Klozdesk workspace', sub:'Start with a deal and an authorized debrief.',
-          cta:'Create workspace', showName:true, showPass:true, showRole:true, showEmail:true, isSignin:false, passHint:'At least 8 characters',
-          footNote:'Already have a workspace?', footCta:'Sign in', footAction:() => this.setState({ authScreen:'signin', authError:'' }), submit:enter };
-        if (k === 'forgot') return { title:'Reset your password', sub:'Enter your account email. We will send a link to choose a new password.',
-          cta:'Send reset link', showName:false, showPass:false, showRole:false, showEmail:true, isSignin:false,
-          footNote:'Remembered it?', footCta:'Back to sign in', footAction:() => this.setState({ authScreen:'signin', authNotice:'', authError:'' }), submit:() => this.requestReset() };
-        if (k === 'reset') return { title:'Choose a new password', sub:'Use at least 8 characters. You will be signed in afterwards.',
-          cta:'Save new password', showName:false, showPass:true, showRole:false, showEmail:false, isSignin:false, passHint:'New password',
-          footNote:'Changed your mind?', footCta:'Back to sign in', footAction:() => { this._recovery = null; this.setState({ authScreen:'signin', authNotice:'' }); }, submit:() => this.saveNewPassword() };
-        return { title:'Sign in to Klozdesk', sub:'Return to your deals, evidence and next actions.',
-          cta:'Sign in', showName:false, showPass:true, showRole:false, showEmail:true, isSignin:true, passHint:'At least 8 characters',
-          footNote:'New here?', footCta:'Create a workspace', footAction:() => this.setState({ authScreen:'signup', authError:'' }), submit:enter };
-      })(), {
-        passType: s.authPassVisible ? 'text' : 'password',
-        passIcon: s.authPassVisible ? 'hgi-view-off' : 'hgi-eye',
-        passLabel: s.authPassVisible ? 'Hide password' : 'Show password',
-        passVisible: !!s.authPassVisible,
-        passAuto: s.authScreen === 'signin' || !s.authScreen ? 'current-password' : 'new-password',
-        lastUsed: (s.authScreen === 'signin' || !s.authScreen) && s.lastAuthMethod === 'email',
-        togglePass: () => this.setState({ authPassVisible: !s.authPassVisible })
-      }),
-      goForgot: () => this.setState({ authScreen:'forgot', authError:'', authNotice:'' }), authNotice: s.authNotice,
-      authTicker: [
-        { agent:'Capture', text:'Site visits and buyer conversations', when:'' },
-        { agent:'Review', text:'Source-linked proposed changes', when:'' },
-        { agent:'Deals', text:'Approved commercial facts', when:'' },
-        { agent:'Today', text:'Your next action', when:'' }
-      ],
+      authNotice:s.authNotice,
+      auth: (() => {
+        const k = s.authScreen || 'signin';
+        const signup = k === 'signup', signin = k === 'signin';
+        let invited = false;
+        try { invited = !!sessionStorage.getItem('kd-pending-invite'); } catch {}
+        const screens = {
+          signin: ['Welcome back', 'Pick up where you left off.', 'Sign in', 'welcome'],
+          signup: [invited ? 'Join your team' : 'Let’s get you started', 'Keep your deals, conversations and follow-ups together.', 'Create account', 'welcome'],
+          forgot: ['Forgot your password?', 'Enter your work email to get a password reset link.', 'Send reset link', 'invite'],
+          reset: ['Choose a new password', 'Choose a password you haven’t used before.', 'Save new password', 'verified'],
+          sent: ['Check your inbox', 'If an account exists for '+s.authEmail+', we’ve sent a reset link. Check your spam folder too.', 'Send again', 'invite'],
+          verify: ['Verify your email', 'Open the link sent to '+s.authEmail+' to finish setting up your account.', 'Back to sign in', 'invite']
+        };
+        const [title, sub, action, art] = screens[k];
+        const go = authScreen => {
+          if (s.authBusy) return;
+          if (k === 'reset') this._recovery = null;
+          this.setState({authScreen,authPassword:'',authPassVisible:false,authError:'',authNotice:'',authField:''});
+        };
+        const submit = e => {
+          e.preventDefault();
+          if (s.authBusy) return;
+          if (k === 'verify') return go('signin');
+          const fail = (authField,authError) => {
+            this.setState({authField,authError});
+            e.currentTarget.elements.namedItem(authField)?.focus();
+          };
+          if (signup && !s.authName.trim()) return fail('name','Enter your full name.');
+          if (k !== 'reset' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.authEmail.trim())) return fail('email','Enter a valid work email.');
+          if (k === 'forgot' || k === 'sent') return this.requestReset();
+          if (!s.authPassword) return fail('password','Enter your password.');
+          if (!signin && s.authPassword.length < 8) return fail('password','Use at least 8 characters.');
+          return k === 'reset' ? this.saveNewPassword() : this.authenticate();
+        };
+        return {
+          title,sub,submit,signup,signin,mode:k,art:'assets/illustrations/'+art+'.webp',
+          cta:s.authBusy ? 'Please wait…' : action,
+          showEmail:signup||signin||k==='forgot',showPass:signup||signin||k==='reset',
+          invite:invited && (signup||signin), hint:signup||k==='reset',
+          footNote:signin?'New to Klozdesk?':signup?'Already have an account?':'',
+          footCta:signin?'Get started':k==='verify'?'Change email':k==='sent'?'Change email':'Sign in',
+          footAction:()=>go(signin||k==='verify'?'signup':k==='sent'?'forgot':'signin'),
+          back:()=>go('signin'),sent:k==='sent',forgot:()=>go('forgot'),
+          passType:s.authPassVisible?'text':'password',
+          passIcon:s.authPassVisible?'hgi-view-off':'hgi-eye',
+          passLabel:s.authPassVisible?'Hide password':'Show password',
+          passAuto:signin?'current-password':'new-password',
+          passHint:signin?'Enter your password':'Create a password',
+          togglePass:()=>this.setState({authPassVisible:!s.authPassVisible}),
+          error:s.authError,field:s.authError?s.authField:'',
+          headline:signup?'Turn conversations into next steps.':'Your next move, already in sight.',
+          caption:signup?'Kloza turns a voice note into a deal update you can review.':'Start the day knowing which deals need your attention.'
+        };
+      })(),
       coordinationConfig:{
         state:s, workflow:Workflow, health:PipelineHealth, role:myRole, today,
         reviewers:p=>KlozRules.approvers({

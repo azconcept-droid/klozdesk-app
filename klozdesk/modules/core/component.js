@@ -219,7 +219,7 @@ class Component extends DCLogic {
       await this.applyLoadedWorkspace(data);
       await this.loadTeam();
       await this.redeemPendingInvite();
-    } catch (error) { this.setState({authError:error.message === 'Sign in to access your workspace.' ? '' : error.message}); }
+    } catch (error) { this.setState({authError:error.status === 401 || /^(unauthorized|Sign in to access your workspace.)$/i.test(error.message) ? '' : 'We couldn’t open your workspace. Please sign in again.'}); }
   }
   async applyLoadedWorkspace(data) {
     if(this.state.workspaceId!==data.workspaceId){this._settingsDirty=false;this.setState({settingsLoaded:false,workspaceSettings:undefined,settingsError:'',emailOpen:false,emailTo:'',emailName:'',emailError:'',emailBaseline:null});}
@@ -266,44 +266,52 @@ class Component extends DCLogic {
     if (hash.get('type') === 'recovery' && hash.get('access_token') && hash.get('refresh_token')) {
       this._recovery = {accessToken:hash.get('access_token'),refreshToken:hash.get('refresh_token')};
       history.replaceState(null,'',location.pathname + location.search);
-      this.setState({authScreen:'reset',signedIn:false});
+      this.setState({authScreen:'reset',signedIn:false,authError:'',authPassword:'',authPassVisible:false});
     } else if (hash.get('error_description')) {
       history.replaceState(null,'',location.pathname + location.search);
-      this.setState({authError:hash.get('error_description') + '. Request a new link.',authScreen:'forgot'});
+      this.setState({authError:'This link is invalid or has expired. Request a new link.',authScreen:'forgot'});
     }
+  }
+  authMessage(error) {
+    if (error.status === 429) return 'Too many attempts. Please wait a few minutes and try again.';
+    if (/fetch|network|offline/i.test(error.message)) return 'Check your connection and try again.';
+    if (this.state.authScreen === 'signin' && (error.status === 401 || /unauthorized|invalid credentials/i.test(error.message))) return 'Check your email and password and try again.';
+    if (this.state.authScreen === 'signup' && /already|exists/i.test(error.message)) return 'Try signing in or use another work email.';
+    if (this.state.authScreen === 'reset') return 'We couldn’t reset your password. Request a fresh link from sign in.';
+    return 'We couldn’t complete your request. Please try again shortly.';
   }
   async requestReset() {
     if (this.state.authBusy) return;
-    this.setState({authBusy:true,authError:'',authNotice:''});
+    this.setState({authBusy:true,authField:'',authError:'',authNotice:''});
     try {
       await this.request('/api/password-reset','POST',{email:this.state.authEmail});
-      this.setState({authNotice:'If an account exists for that email, a reset link is on its way. Check your inbox and spam folder.'});
-    } catch (error) { this.setState({authError:error.message}); }
+      this.setState({authScreen:'sent',authNotice:this.state.authScreen==='sent'?'Reset link requested again.':''});
+    } catch (error) { this.setState({authError:this.authMessage(error)}); }
     finally { this.setState({authBusy:false}); }
   }
   async saveNewPassword() {
     if (this.state.authBusy || !this._recovery) return;
-    this.setState({authBusy:true,authError:''});
+    this.setState({authBusy:true,authField:'',authError:''});
     try {
       await this.request('/api/password-update','POST',{...this._recovery,password:this.state.authPassword});
       this._recovery = null;
       this.setState({authPassword:'',authNotice:'',authScreen:'signin',authPassVisible:false});
       await this.restoreWorkspace();
       this.flash('Password updated');
-    } catch (error) { this.setState({authError:error.message}); }
+    } catch (error) { this.setState({authError:this.authMessage(error)}); }
     finally { this.setState({authBusy:false}); }
   }
   async authenticate() {
     if (this.state.authBusy) return;
-    this.setState({authBusy:true,authError:''});
+    this.setState({authBusy:true,authField:'',authError:''});
     try {
       const result = await this.request(this.state.authScreen === 'signup' ? '/api/signup' : '/api/login','POST',{email:this.state.authEmail,password:this.state.authPassword,name:this.state.authName});
       this.setState({authPassword:''});
-      if (result && result.pending) { this.setState({authError:result.error,authScreen:'signin'}); return; }
+      if (result && result.pending) { this.setState({authError:'',authScreen:'verify',authPassVisible:false}); return; }
       try { localStorage.setItem('kd-last-auth','email'); } catch (e) {}
       this.setState({lastAuthMethod:'email'});
       await this.restoreWorkspace();
-    } catch (error) { this.setState({authError:error.message}); }
+    } catch (error) { this.setState({authError:this.authMessage(error)}); }
     finally { this.setState({authBusy:false}); }
   }
   startOAuth(provider) {

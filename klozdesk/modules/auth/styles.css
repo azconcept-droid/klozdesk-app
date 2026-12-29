@@ -1,0 +1,369 @@
+.entry {
+  display: grid;
+  grid-template-columns: 45fr 55fr;
+  background: #fcfbfa;
+  color: #19181d;
+  min-height: 100dvh;
+  line-height: 1.5;
+  height: 100dvh;
+  overflow: auto;
+}
+.entry main,
+.entry aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-width: 0;
+}
+.entry main {
+  padding: clamp(22px, 3vw, 56px);
+  padding-bottom: 24px;
+}
+.entry header,
+.entry footer,
+.entry-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.entry header {
+  justify-content: start;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.6px;
+}
+.entry header img {
+  border-radius: 10px;
+}
+.entry footer,
+.entry small {
+  font-size: 13px;
+  color: #66626f;
+}
+.entry form {
+  width: 100%;
+  max-width: 412px;
+  margin: auto;
+}
+.entry-art {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  margin: 0 0 12px -6px;
+}
+.entry[data-mode="signin"] .entry-art {
+  display: none;
+}
+.entry h1,
+.entry h2,
+.entry h3,
+.entry p {
+  margin: 0;
+}
+.entry h1 {
+  font-size: clamp(29px, 3vw, 36px);
+  line-height: 1.16;
+  letter-spacing: -0.04em;
+  font-weight: 630;
+}
+.entry form p {
+  font-size: 16px;
+  color: #635f6b;
+  margin: 9px 0 26px;
+  overflow-wrap: anywhere;
+}
+.entry label {
+  display: block;
+  font-size: 14px;
+  font-weight: 550;
+}
+.entry form > label,
+.entry form > .entry-line {
+  margin-top: 18px;
+}
+.entry input {
+  display: block;
+  width: 100%;
+  height: 52px;
+  border: 1px solid #d9d6de;
+  background: white;
+  color: #17161c;
+  box-shadow: 0 2px 3px #21143806;
+  border-radius: 12px;
+  padding: 0 15px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  margin-top: 7px;
+}
+.entry input:focus {
+  outline: 0;
+  border-color: #7955da;
+  box-shadow: 0 0 0 3px #7955da21;
+}
+.entry button,
+.entry a {
+  font: inherit;
+  color: #5b38bf;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font-weight: 550;
+}
+.entry button:focus-visible,
+.entry a:focus-visible {
+  outline: 3px solid #9875ed;
+  outline-offset: 3px;
+}
+.entry button:hover,
+.entry a:hover {
+  text-decoration: underline;
+}
+.entry-line button,
+.entry-switch {
+  font-size: 14px;
+}
+.entry-secret {
+  position: relative;
+}
+.entry-secret input {
+  padding-right: 52px;
+}
+.entry-secret button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 50px;
+  height: 52px;
+  font-size: 20px;
+  color: #696475;
+}
+.entry small {
+  display: block;
+  margin-top: 6px;
+}
+.entry-feedback {
+  min-height: 26px;
+  color: #ac282e;
+  font-size: 14px;
+  padding: 3px 0;
+}
+.entry [data-invalid="name"] input[name="name"],
+.entry [data-invalid="email"] input[name="email"],
+.entry [data-invalid="password"] input[name="password"] {
+  border-color: #bf4343;
+}
+.entry button[type="submit"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 12px;
+  background: #171619;
+  color: white;
+  height: 52px;
+  width: 100%;
+  font-size: 16px;
+  box-shadow: 0 4px 9px #20142716;
+  transition: background 0.2s;
+  text-decoration: none;
+}
+.entry button[type="submit"]:hover {
+  background: #39295a;
+}
+.entry button:disabled {
+  opacity: 0.68;
+  cursor: wait;
+}
+.entry-switch {
+  margin-top: 15px;
+  text-align: center;
+  color: #615d69;
+}
+.entry-switch button {
+  margin: 0 4px;
+  min-height: 44px;
+}
+.entry aside {
+  margin: 16px 16px 16px 0;
+  border-radius: 24px;
+  padding: clamp(30px, 4vw, 74px);
+  color: white;
+  background:
+    linear-gradient(
+      180deg,
+      #16121af0,
+      #251b2655 37%,
+      transparent 59%,
+      #130d1c80
+    ),
+    url("assets/rep-portrait-hd.jpg") center 24% / cover;
+  min-height: 600px;
+}
+.entry aside strong {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+.entry h2 {
+  font-size: clamp(38px, 3.65vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -0.042em;
+  max-width: 14ch;
+  margin: 18px 0 12px;
+  font-weight: 580;
+  text-wrap: balance;
+}
+.entry aside p {
+  max-width: 39ch;
+  font-size: 17px;
+}
+.entry section {
+  background: #fffffffa;
+  color: #1b1822;
+  border-radius: 20px;
+  padding: 20px 24px;
+  box-shadow: 0 16px 54px #17092330;
+  width: min(100%, 388px);
+  align-self: flex-end;
+  font-size: 14px;
+}
+.entry section b {
+  color: #673cc7;
+}
+.entry section small {
+  margin: 0;
+}
+.entry section p,
+.entry h3 {
+  font-size: 18px;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  margin: 12px 0;
+}
+.entry-item {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  padding: 5px 0;
+}
+.entry-item:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: #8252e3;
+}
+.entry-item + .entry-item:before {
+  background: #e59e33;
+}
+.entry-item + .entry-item + .entry-item:before {
+  background: #24a478;
+}
+.entry section > small {
+  margin-top: 12px;
+  color: #6340bc;
+}
+@media (max-width: 950px) {
+  .entry {
+    display: block;
+  }
+  .entry aside {
+    display: none;
+  }
+  .entry main {
+    min-height: 100%;
+    max-width: 570px;
+    margin: auto;
+    gap: 26px;
+  }
+  .entry-art {
+    width: 58px;
+    height: 58px;
+  }
+  .entry .entry-line button {
+    padding: 11px 0;
+    margin: -11px 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .entry section,
+  .entry h1,
+  .entry-art {
+    animation: entry-arrive 0.38s ease-out;
+  }
+  .entry[data-mode="signup"] :is(section, h1) {
+    animation: entry-next 0.36s ease-out;
+  }
+  .entry button[type="submit"]:disabled span {
+    animation: entry-wait 0.7s alternate infinite;
+  }
+}
+@keyframes entry-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes entry-next {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes entry-wait {
+  to {
+    transform: translateX(5px);
+  }
+}
+.entry footer {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.entry .entry-legal {
+  text-align: center;
+  margin: 12px auto 0;
+  max-width: 360px;
+}
+.entry .entry-legal + .entry-switch {
+  margin-top: 4px;
+}
+.entry input:focus-visible {
+  border-color: #7955da !important;
+  box-shadow: 0 0 0 3px #7955da21 !important;
+}
+@media (max-height: 900px) {
+  .entry[data-mode="signup"] main {
+    padding-block: 18px;
+    gap: 16px;
+  }
+  .entry[data-mode="signup"] .entry-art {
+    height: 52px;
+    width: 52px;
+    margin-bottom: 4px;
+  }
+  .entry[data-mode="signup"] form p {
+    margin: 6px 0 14px;
+  }
+  .entry[data-mode="signup"] form > label,
+  .entry[data-mode="signup"] form > .entry-line {
+    margin-top: 12px;
+  }
+  .entry[data-mode="signup"] .entry-switch {
+    margin-top: 2px;
+  }
+}
+@media (max-height: 790px) and (min-width: 951px) {
+  .entry[data-mode="signup"] .entry-art {
+    display: none;
+  }
+  .entry aside {
+    padding-block: 32px;
+  }
+  .entry h2 {
+    font-size: 40px;
+  }
+}

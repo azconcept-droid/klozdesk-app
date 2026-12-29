@@ -338,131 +338,53 @@ i[class*="hgi-"]{display:inline-flex;align-items:center;justify-content:center;l
 <style>button:focus-visible,a:focus-visible{outline:2px solid rgba(20,20,22,.24);outline-offset:2px}</style></helmet>
 
 <sc-if value="{{ showAuth }}" hint-placeholder-val="{{ false }}">
-  <div ref="{{ rootRef }}" class="kd-auth kd-auth-editorial" style="min-height:{{ frameH }}">
-    <div class="kd-auth-panel">
-      <header class="kd-auth-topbar">
-        <div class="kd-auth-brand">
-          <div class="kd-brand-mark" style="background-image:url(&quot;assets/klozdesk-icon-brand.png&quot;)"></div>
-          <div class="kd-auth-brand-copy">
-            <strong>Klozdesk</strong>
-            <span>The Deal Brain</span>
+  <div ref="{{ rootRef }}" class="entry" data-mode="{{ auth.mode }}">
+    <main>
+      <header><img src="assets/klozdesk-icon-brand.png" alt="" width="36" height="36">Klozdesk</header>
+      <form sc-camel-on-submit="{{ auth.submit }}" data-invalid="{{ auth.field }}">
+        <img class="entry-art" src="{{ auth.art }}" alt="">
+        <h1 aria-live="polite">{{ auth.title }}</h1>
+        <p>{{ auth.sub }}</p>
+        <sc-if value="{{ auth.invite }}"><p>Use the email address your teammate invited.</p></sc-if>
+        <sc-if value="{{ authNotice }}"><p role="status">{{ authNotice }}</p></sc-if>
+        <sc-if value="{{ auth.signup }}"><label>Full name<input name="name" autocomplete="name" placeholder="Amaka Okafor" value="{{ authName }}" sc-camel-on-change="{{ onAuthName }}"></label></sc-if>
+        <sc-if value="{{ auth.showEmail }}"><label>Work email<input name="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@company.com" value="{{ authEmail }}" sc-camel-on-change="{{ onAuthEmail }}"></label></sc-if>
+        <sc-if value="{{ auth.showPass }}">
+          <div class="entry-line"><label for="entry-pass">Password</label>
+            <sc-if value="{{ auth.signin }}"><button type="button" sc-camel-on-click="{{ auth.forgot }}">Forgot password?</button></sc-if>
           </div>
-        </div>
-        <div class="kd-auth-top-switch">
-          <span>{{ auth.footNote }}</span>
-          <button type="button" sc-camel-on-click="{{ auth.footAction }}">{{ auth.footCta }}</button>
-        </div>
-      </header>
-
-      <div class="kd-auth-center">
-        <div class="kd-auth-card">
-          <div class="kd-auth-heading">
-            <h1>{{ auth.title }}</h1>
-            <p>{{ auth.sub }}</p>
+          <div class="entry-secret">
+            <input id="entry-pass" type="{{ auth.passType }}" name="password" aria-label="Password" autocomplete="{{ auth.passAuto }}" value="{{ authPassword }}" sc-camel-on-change="{{ onAuthPassword }}" placeholder="{{ auth.passHint }}">
+            <button type="button" aria-label="{{ auth.passLabel }}" sc-camel-on-click="{{ auth.togglePass }}"><i class="hgi-stroke {{ auth.passIcon }}" aria-hidden="true"></i></button>
           </div>
-          <div class="kd-auth-form">
-            <sc-if value="{{ authError }}"><p role="alert" class="kd-auth-alert kd-auth-alert-error">{{ authError }}</p></sc-if>
-            <sc-if value="{{ authNotice }}"><p role="status" class="kd-auth-alert kd-auth-alert-ok">{{ authNotice }}</p></sc-if>
-            <sc-if value="{{ auth.showName }}" hint-placeholder-val="{{ false }}">
-              <label class="kd-auth-field">
-                <span>Full name</span>
-                <input type="text" name="name" autocomplete="name" aria-label="Full name" value="{{ authName }}" sc-camel-on-change="{{ onAuthName }}" placeholder="e.g. Amaka Okafor">
-              </label>
-            </sc-if>
-            <sc-if value="{{ auth.showEmail }}" hint-placeholder-val="{{ true }}">
-              <label class="kd-auth-field">
-                <span class="kd-auth-field-row"><span>Work email</span><sc-if value="{{ auth.lastUsed }}" hint-placeholder-val="{{ false }}"><span class="kd-last-used"><span class="kd-last-used-dot"></span>Last used</span></sc-if></span>
-                <input type="text" name="email" autocomplete="username email" inputmode="email" autocapitalize="none" spellcheck="false" aria-label="Work email" value="{{ authEmail }}" sc-camel-on-change="{{ onAuthEmail }}" placeholder="name@company.com">
-              </label>
-            </sc-if>
-            <sc-if value="{{ auth.showPass }}" hint-placeholder-val="{{ false }}">
-              <div class="kd-auth-field">
-                <div class="kd-auth-field-row">
-                  <span>Password</span>
-                  <sc-if value="{{ auth.isSignin }}" hint-placeholder-val="{{ false }}">
-                    <button type="button" class="kd-auth-inline-link" sc-camel-on-click="{{ goForgot }}">Forgot password?</button>
-                  </sc-if>
-                </div>
-                <div class="kd-pass-field">
-                  <input type="{{ auth.passType }}" name="password" autocomplete="{{ auth.passAuto }}" class="kd-pass-input" aria-label="Password" value="{{ authPassword }}" sc-camel-on-change="{{ onAuthPassword }}" placeholder="{{ auth.passHint }}">
-                  <button type="button" class="kd-pass-toggle" aria-label="{{ auth.passLabel }}" aria-pressed="{{ auth.passVisible }}" title="{{ auth.passLabel }}" sc-camel-on-click="{{ auth.togglePass }}"><i class="hgi-stroke {{ auth.passIcon }}" aria-hidden="true"></i></button>
-                </div>
-              </div>
-            </sc-if>
-            <button type="button" class="kd-auth-submit" disabled="{{ authBusy }}" sc-camel-on-click="{{ auth.submit }}"><span>{{ auth.cta }}</span><i class="hgi-stroke hgi-arrow-right-02" aria-hidden="true"></i></button>
-            <sc-if value="{{ auth.isSignin }}" hint-placeholder-val="{{ false }}">
-              <div class="kd-auth-divider"><span>or</span></div>
-              <div class="kd-auth-sso-stack">
-                <button type="button" class="kd-auth-sso-btn" sc-camel-on-click="{{ unavailableAuth }}"><i class="hgi-stroke hgi-mail-01" aria-hidden="true"></i><span>Continue with Google Workspace</span></button>
-                <button type="button" class="kd-auth-sso-btn" sc-camel-on-click="{{ unavailableAuth }}"><i class="hgi-stroke hgi-building-03" aria-hidden="true"></i><span>Continue with Microsoft 365</span></button>
-              </div>
-            </sc-if>
-          </div>
-        </div>
-      </div>
-
-      <footer class="kd-auth-footer">
-        <span>© 2026 Klozdesk</span>
-        <div class="kd-auth-footer-links">
-          <a href="/support/">Support</a>
-          <span class="kd-auth-status-pill"><i class="kd-auth-status-dot" aria-hidden="true"></i>All systems normal</span>
-        </div>
-      </footer>
-    </div>
-
-    <sc-if value="{{ wide }}" hint-placeholder-val="{{ false }}">
-      <div class="kd-auth-stage">
-        <div class="kd-auth-story">
-          <div class="kd-auth-story-top">
-            <span class="kd-auth-story-eyebrow"><i class="hgi-stroke hgi-sparkles" aria-hidden="true"></i>Meet Kloza</span>
-            <h2 class="kd-auth-title">Your pipeline, verified before your first call.</h2>
-            <p class="kd-auth-story-sub">Kloza reads every debrief, email, and voice note, then surfaces the exact deal updates waiting for your sign-off today.</p>
-          </div>
-
-          <div class="kd-auth-showcase">
-            <div class="kd-auth-prompt-row">
-              <span class="kd-auth-prompt-pill">What needs my sign-off today?</span>
-            </div>
-            <div class="kd-auth-kloza-reply">
-              <span class="kd-art kd-art-suggesting kd-art-mini" aria-hidden="true"></span>
-              <p>₦85M on Apex Industrial and 2 deals missing next actions. Nothing changes on any deal until you approve.</p>
-            </div>
-            <div class="kd-auth-brief-card">
-              <div class="kd-auth-brief-head"><i class="hgi-stroke hgi-sparkles" aria-hidden="true"></i><span>TODAY'S BRIEFING · 08:30</span></div>
-              <div class="kd-auth-brief-list">
-                <div class="kd-auth-brief-row">
-                  <span class="kd-auth-brief-num kd-brief-num-rose">1</span>
-                  <div><strong>Apex Industrial Ltd</strong><span>₦85M quote · awaiting manager sign-off</span></div>
-                </div>
-                <div class="kd-auth-brief-row">
-                  <span class="kd-auth-brief-num kd-brief-num-amber">2</span>
-                  <div><strong>Kano Agro Mills</strong><span>Missing next action · 4 days silent</span></div>
-                </div>
-                <div class="kd-auth-brief-row">
-                  <span class="kd-auth-brief-num kd-brief-num-green">3</span>
-                  <div><strong>Lekki Cold Chain</strong><span>Proposal ready · budget &amp; timeline confirmed</span></div>
-                </div>
-              </div>
-            </div>
-            <div class="kd-auth-kpi-row">
-              <div class="kd-auth-kpi-card">
-                <span class="kd-auth-kpi-label">VERIFIED PIPELINE</span>
-                <div class="kd-auth-kpi-val"><strong>₦148M</strong><span class="kd-kpi-pos">100% source-linked</span></div>
-                <div class="kd-auth-kpi-bar"><span></span></div>
-              </div>
-              <div class="kd-auth-kpi-card">
-                <span class="kd-auth-kpi-label">REVIEW DISCIPLINE</span>
-                <div class="kd-auth-kpi-val"><strong>100%</strong><span class="kd-kpi-violet">human sign-off</span></div>
-                <div class="kd-auth-kpi-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-hi"></i></div>
-              </div>
-            </div>
-            <div class="kd-auth-assurance">
-              <span>Evidence-led</span><span>Human sign-off</span><span>Audit trail</span><span>Private workspace</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </sc-if>
+          <sc-if value="{{ auth.hint }}"><small>Use at least 8 characters.</small></sc-if>
+        </sc-if>
+        <div class="entry-feedback" role="alert">{{ auth.error }}</div>
+        <button type="submit" disabled="{{ authBusy }}">{{ auth.cta }} <span aria-hidden="true">→</span></button>
+        <sc-if value="{{ auth.signup }}"><small class="entry-legal">By creating an account, you agree to the <a href="https://klozdesk.com/legal/terms-of-service/" target="_blank" rel="noopener">Terms of Service</a> and acknowledge the <a href="https://klozdesk.com/legal/privacy-policy/" target="_blank" rel="noopener">Privacy Policy</a>.</small></sc-if>
+        <div class="entry-switch">{{ auth.footNote }} <button type="button" disabled="{{ authBusy }}" sc-camel-on-click="{{ auth.footAction }}">{{ auth.footCta }}</button>
+        <sc-if value="{{ auth.sent }}"><button type="button" sc-camel-on-click="{{ auth.back }}">Back to sign in</button></sc-if></div>
+      </form>
+      <footer>© 2026 Klozdesk<a href="https://klozdesk.com/legal/privacy-policy/">Privacy</a><a href="https://klozdesk.com/legal/terms-of-service/">Terms</a><a href="/support/">Support</a></footer>
+    </main>
+    <aside aria-label="Example Kloza briefing">
+      <div><strong>✦　MEET KLOZA</strong><h2>{{ auth.headline }}</h2><p>{{ auth.caption }}</p></div>
+      <section>
+        <div class="entry-line"><b>✦　Kloza</b><small>Example</small></div>
+        <sc-if value="{{ auth.signup }}">
+          <p>“They agreed to ₦85 million. Send the revised proposal by Thursday.”</p>
+          <div class="entry-item">Deal value · ₦85,000,000</div>
+          <div class="entry-item">Send revised proposal · Thursday</div>
+          <small>Ready for your review</small>
+        </sc-if>
+        <sc-if value="{{ !auth.signup }}">
+          <h3>Good morning, Amaka</h3>
+          <div class="entry-item">₦85M proposal awaiting approval</div>
+          <div class="entry-item">2 clients expecting a follow-up</div>
+          <div class="entry-item">1 deal ready to close</div>
+        </sc-if>
+      </section>
+    </aside>
   </div>
 </sc-if>
 

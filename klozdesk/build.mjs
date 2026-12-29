@@ -44,7 +44,7 @@ const tokens = ':root{' + Object.entries(brand).map(([k,v]) => `--kd-${k}:${v}`)
 // Generate one named class per transparent WebP. Only visible states load artwork.
 const artFiles = fs.readdirSync(here + 'assets/illustrations').filter(f => f.endsWith('.webp')).sort();
 const artStyles = artFiles.map(file => '.kd-art-' + file.slice(0,-5) + '{--art-image:url("/app/assets/illustrations/' + file + '")}').join('\n');
-const styles = tokens + r('scouts/tokens.css') + r('interactions.css') + r('scouts.css') + r('loader.css') + r('scouts/states.css') + r('onboarding.css') + r('modules/integrations/styles.css') + r('modules/settings/styles.css') + r('modules/agents/characters.css') + r('modules/shell/navigation.css') + r('modules/deals/styles.css') + r('modules/shell/spacing.css') + r('modules/money/styles.css') + r('modules/today/styles.css') + r('scouts/motion.css') + r('modules/shell/responsive.css') + artStyles + r('illustrations.css') + r('modules/onboarding/journey.css');
+const styles = tokens + r('scouts/tokens.css') + r('interactions.css') + r('scouts.css') + r('loader.css') + r('scouts/states.css') + r('onboarding.css') + r('modules/integrations/styles.css') + r('modules/settings/styles.css') + r('modules/agents/characters.css') + r('modules/shell/navigation.css') + r('modules/deals/styles.css') + r('modules/shell/spacing.css') + r('modules/money/styles.css') + r('modules/today/styles.css') + r('scouts/motion.css') + r('modules/shell/responsive.css') + artStyles + r('illustrations.css') + r('modules/onboarding/journey.css') + r('modules/auth/styles.css');
 const loader = r('loader.js');
 new vm.Script(loader, {filename:'loader.js'});
 const splash = `${r('loader.html')}<script>${loader}</script>`;
