@@ -2109,7 +2109,7 @@ button.kd-agent-run:hover { background:#FAFAFA; }
 /* Action buttons share the field height so fields and buttons line up. */
 :is(button.kd-primary, .kd-secondary, button.kd-global-add, .kd-evidence-button):not(.kd-segmented *):not(.kd-tabs-track *):not(.kd-deal-filters *):not(.kd-stage-distribution *):not(.kd-stage-track *):not(.kd-room-tabs *):not(.kd-demo-steps *):not(.kd-int-filters *):not(.kd-agent-tabs *):not(.kd-kloza-drawer-tabs *):not(.kd-menu *):not(.kd-icon-button):not(.kd-topbar .kd-global-add):not(.kd-email-chip *) { min-height: var(--kd-field-height) !important; padding-top: 0 !important; padding-bottom: 0 !important; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; }
 /* Shared field box: text inputs use identical height, padding and radius. */
-:is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not(.kd-search input):not(.kd-select-search-input)) { min-height: var(--kd-field-height) !important; padding: var(--kd-field-padding) !important; border-radius: var(--kd-field-radius) !important; box-sizing: border-box; line-height: 22px; }
+:is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not(.kd-search input):not(.kd-int-search input):not(.kd-select-search-input)) { min-height: var(--kd-field-height) !important; padding: var(--kd-field-padding) !important; border-radius: var(--kd-field-radius) !important; box-sizing: border-box; line-height: 22px; }
 /* Complete shared control/state layer for the imported feature templates. */
 :root {
   --kd-surface: var(--scouts-surface-raised);
@@ -2139,7 +2139,7 @@ button.kd-primary:active:not(:disabled), .kd-evidence-button:active:not(:disable
 button.kd-primary:disabled, button.kd-primary[aria-disabled="true"], .kd-evidence-button:disabled { opacity: 1 !important; background: var(--scouts-action-disabled) !important; color: var(--scouts-text-disabled) !important; border: 1px solid var(--scouts-line-subtle) !important; box-shadow: none !important; }
 :is(input,select,textarea):disabled { background: var(--scouts-surface-disabled) !important; color: var(--scouts-text-secondary) !important; }
 :is(button,a,summary,[tabindex]):focus-visible { outline: 2px solid var(--scouts-focus-ring-color, rgba(20, 20, 22, 0.24)) !important; outline-offset: 2px; }
-:is(input:not(.kd-select-search-input),select,textarea):focus, :is(input:not(.kd-select-search-input),select,textarea):focus-visible { outline: none !important; border-color: #8b8d98 !important; box-shadow: 0 0 0 3px rgba(17, 17, 19, 0.06) !important; }
+:is(input:not(.kd-select-search-input):not(.kd-int-search input):not(.kd-search input),select,textarea):focus, :is(input:not(.kd-select-search-input):not(.kd-int-search input):not(.kd-search input),select,textarea):focus-visible { outline: none !important; border-color: #8b8d98 !important; box-shadow: 0 0 0 3px rgba(17, 17, 19, 0.06) !important; }
 :is(input,select,textarea)[aria-invalid="true"] { border-color: var(--scouts-line-negative) !important; }
 :is(input,select,textarea)::placeholder { color: var(--scouts-text-tertiary) !important; }
 input[type="checkbox"], input[type="radio"] { min-height: 0 !important; padding: 0 !important; accent-color: var(--scouts-action-primary, #141416); }
@@ -2874,10 +2874,16 @@ button.kd-primary:hover:not(:disabled):not([aria-disabled="true"]), .kd-evidence
 .kd-integrations { max-width: 1080px; }
 .kd-integrations .kd-heading { align-items: center; gap: 24px; }
 .kd-integrations .kd-heading > div:first-child { flex: 1 1 420px; }
-.kd-int-search { flex: 0 1 320px; display: flex; align-items: center; gap: 10px; min-width: 240px; min-height: 48px; padding: 0 14px; border: 1px solid var(--scouts-line-field); border-radius: var(--scouts-radius-field); background: var(--scouts-surface-raised); color: var(--scouts-text-tertiary); transition: border-color var(--scouts-motion-duration-fast), box-shadow var(--scouts-motion-duration-fast); }
-.kd-int-search:focus-within { border-color: var(--scouts-line-focus); box-shadow: 0 0 0 1px var(--scouts-line-focus); }
-.kd-int-search > i { font-size: 18px; }
-.kd-int-search input { width: 100%; min-width: 0; height: 46px; padding: 0; border: 0; outline: 0 !important; background: transparent; color: var(--scouts-text-primary); font-size: 14px; box-shadow: none !important; }
+.kd-int-search { flex: 0 1 320px; display: flex; align-items: center; gap: 10px; min-width: 240px; height: 44px; min-height: 44px; padding: 0 14px; border: 1px solid var(--scouts-line-field); border-radius: var(--scouts-radius-field); background: var(--scouts-surface-raised); color: var(--scouts-text-tertiary); box-sizing: border-box; transition: border-color var(--scouts-motion-duration-fast), box-shadow var(--scouts-motion-duration-fast); }
+.kd-int-search:hover:not(:focus-within) { border-color: var(--scouts-line-strong); }
+.kd-int-search:focus-within { border-color: var(--scouts-line-focus); box-shadow: 0 0 0 3px rgba(20, 20, 22, 0.08); }
+.kd-int-search > i { flex: none; font-size: 17px; pointer-events: none; transition: color var(--scouts-motion-duration-fast); }
+.kd-int-search:focus-within > i { color: var(--scouts-text-primary); }
+.kd-int-search input,
+.kd-int-search input:focus,
+.kd-int-search input:focus-visible { flex: 1 1 auto; width: 100% !important; min-width: 0 !important; height: 100% !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; outline: none !important; box-shadow: none !important; background: transparent !important; color: var(--scouts-text-primary); font-size: 14px; line-height: 20px; appearance: none; -webkit-appearance: none; }
+.kd-int-search input::-webkit-search-decoration,
+.kd-int-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 .kd-int-search input::placeholder { color: var(--scouts-text-tertiary); }
 .kd-int-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 4px; }
 .kd-int-filters { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border: 1px solid var(--scouts-line-subtle); border-radius: 8px; background: var(--scouts-surface-sunken); min-width: 0; }
