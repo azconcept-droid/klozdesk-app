@@ -5302,10 +5302,38 @@ body:has(:is(.kd-modal-scrim,.kd-settings-sidebar[data-expanded=true],.kd-notif-
 .entry-switch {
   font-size: 14px;
 }
+.entry-banner,
+.entry-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+.entry-banner {
+  background: color-mix(in srgb, var(--kd-primary, #6e3ff3) 8%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--kd-primary, #6e3ff3) 22%, transparent);
+  color: #3f2885;
+}
+.entry-status {
+  background: var(--kd-status-success-soft, rgba(31, 193, 107, 0.12));
+  border: 1px solid color-mix(in srgb, var(--kd-status-success, #1fc16b) 35%, transparent);
+  color: #166534;
+}
+.entry-banner i,
+.entry-status i {
+  font-size: 16px;
+  flex: none;
+}
 .entry-secret {
   position: relative;
+  margin-top: 7px;
 }
 .entry-secret input {
+  margin-top: 0;
   padding-right: 52px;
 }
 .entry-secret button {
@@ -5314,23 +5342,35 @@ body:has(:is(.kd-modal-scrim,.kd-settings-sidebar[data-expanded=true],.kd-notif-
   top: 0;
   width: 50px;
   height: 52px;
+  display: grid;
+  place-items: center;
   font-size: 20px;
   color: #696475;
+  text-decoration: none;
+}
+.entry-secret button:hover {
+  text-decoration: none;
+  color: #19181d;
 }
 .entry small {
   display: block;
   margin-top: 6px;
 }
+.entry .entry-hint[data-ok="true"] {
+  color: var(--kd-status-success, #1fc16b);
+  font-weight: 500;
+}
 .entry-feedback {
   min-height: 26px;
-  color: #ac282e;
+  color: var(--kd-status-error, #fb3748);
   font-size: 14px;
-  padding: 3px 0;
+  font-weight: 500;
+  padding: 4px 0;
 }
 .entry [data-invalid="name"] input[name="name"],
 .entry [data-invalid="email"] input[name="email"],
 .entry [data-invalid="password"] input[name="password"] {
-  border-color: #bf4343;
+  border-color: var(--kd-status-error, #fb3748);
 }
 .entry button[type="submit"] {
   display: flex;
@@ -5338,7 +5378,7 @@ body:has(:is(.kd-modal-scrim,.kd-settings-sidebar[data-expanded=true],.kd-notif-
   justify-content: center;
   gap: 12px;
   border-radius: 12px;
-  background: #171619;
+  background: var(--scouts-action-primary, #141416);
   color: white;
   height: 52px;
   width: 100%;
@@ -5348,7 +5388,7 @@ body:has(:is(.kd-modal-scrim,.kd-settings-sidebar[data-expanded=true],.kd-notif-
   text-decoration: none;
 }
 .entry button[type="submit"]:hover {
-  background: #39295a;
+  background: var(--scouts-action-primary-hover, #27272a);
 }
 .entry button:disabled {
   opacity: 0.68;
@@ -5431,13 +5471,13 @@ body:has(:is(.kd-modal-scrim,.kd-settings-sidebar[data-expanded=true],.kd-notif-
   height: 8px;
   flex: none;
   border-radius: 50%;
-  background: #8252e3;
+  background: var(--kd-primary, #6e3ff3);
 }
 .entry-item + .entry-item:before {
-  background: #e59e33;
+  background: var(--kd-status-pending, #fa7319);
 }
 .entry-item + .entry-item + .entry-item:before {
-  background: #24a478;
+  background: var(--kd-status-success, #1fc16b);
 }
 .entry section > small {
   margin-top: 12px;
@@ -5969,12 +6009,12 @@ i[class*="hgi-"]{display:inline-flex;align-items:center;justify-content:center;l
   <div ref="{{ rootRef }}" class="entry" data-mode="{{ auth.mode }}">
     <main>
       <header><img src="assets/klozdesk-icon-brand.png" alt="" width="36" height="36">Klozdesk</header>
-      <form sc-camel-on-submit="{{ auth.submit }}" data-invalid="{{ auth.field }}">
+      <form sc-camel-on-submit="{{ auth.submit }}" data-invalid="{{ auth.field }}" novalidate>
         <img class="entry-art" src="{{ auth.art }}" alt="">
         <h1 aria-live="polite">{{ auth.title }}</h1>
         <p>{{ auth.sub }}</p>
-        <sc-if value="{{ auth.invite }}"><p>Use the email address your teammate invited.</p></sc-if>
-        <sc-if value="{{ authNotice }}"><p role="status">{{ authNotice }}</p></sc-if>
+        <sc-if value="{{ auth.invite }}"><div class="entry-banner"><i class="hgi-stroke hgi-mail-01" aria-hidden="true"></i><span>Use the email address your teammate invited.</span></div></sc-if>
+        <sc-if value="{{ authNotice }}"><div class="entry-status" role="status"><i class="hgi-stroke hgi-checkmark-circle-02" aria-hidden="true"></i><span>{{ authNotice }}</span></div></sc-if>
         <sc-if value="{{ auth.signup }}"><label>Full name<input name="name" autocomplete="name" placeholder="Amaka Okafor" value="{{ authName }}" sc-camel-on-change="{{ onAuthName }}"></label></sc-if>
         <sc-if value="{{ auth.showEmail }}"><label>Work email<input name="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@company.com" value="{{ authEmail }}" sc-camel-on-change="{{ onAuthEmail }}"></label></sc-if>
         <sc-if value="{{ auth.showPass }}">
@@ -5985,7 +6025,7 @@ i[class*="hgi-"]{display:inline-flex;align-items:center;justify-content:center;l
             <input id="entry-pass" type="{{ auth.passType }}" name="password" aria-label="Password" autocomplete="{{ auth.passAuto }}" value="{{ authPassword }}" sc-camel-on-change="{{ onAuthPassword }}" placeholder="{{ auth.passHint }}">
             <button type="button" aria-label="{{ auth.passLabel }}" sc-camel-on-click="{{ auth.togglePass }}"><i class="hgi-stroke {{ auth.passIcon }}" aria-hidden="true"></i></button>
           </div>
-          <sc-if value="{{ auth.hint }}"><small>Use at least 8 characters.</small></sc-if>
+          <sc-if value="{{ auth.hint }}"><small class="entry-hint" data-ok="{{ auth.passOk }}">Use at least 8 characters.</small></sc-if>
         </sc-if>
         <div class="entry-feedback" role="alert">{{ auth.error }}</div>
         <button type="submit" disabled="{{ authBusy }}">{{ auth.cta }} <span aria-hidden="true">→</span></button>
@@ -5993,7 +6033,7 @@ i[class*="hgi-"]{display:inline-flex;align-items:center;justify-content:center;l
         <div class="entry-switch">{{ auth.footNote }} <button type="button" disabled="{{ authBusy }}" sc-camel-on-click="{{ auth.footAction }}">{{ auth.footCta }}</button>
         <sc-if value="{{ auth.sent }}"><button type="button" sc-camel-on-click="{{ auth.back }}">Back to sign in</button></sc-if></div>
       </form>
-      <footer>© 2026 Klozdesk<a href="https://klozdesk.com/legal/privacy-policy/">Privacy</a><a href="https://klozdesk.com/legal/terms-of-service/">Terms</a><a href="/support/">Support</a></footer>
+      <footer>© 2026 Klozdesk<a href="https://klozdesk.com/legal/privacy-policy/" target="_blank" rel="noopener">Privacy</a><a href="https://klozdesk.com/legal/terms-of-service/" target="_blank" rel="noopener">Terms</a><a href="/support/">Support</a></footer>
     </main>
     <aside aria-label="Example Kloza briefing">
       <div><strong>✦　MEET KLOZA</strong><h2>{{ auth.headline }}</h2><p>{{ auth.caption }}</p></div>
@@ -61202,6 +61242,7 @@ class Component extends DCLogic {
           passLabel:s.authPassVisible?'Hide password':'Show password',
           passAuto:signin?'current-password':'new-password',
           passHint:signin?'Enter your password':'Create a password',
+          passOk:(s.authPassword || '').length >= 8,
           togglePass:()=>this.setState({authPassVisible:!s.authPassVisible}),
           error:s.authError,field:s.authError?s.authField:'',
           headline:signup?'Turn conversations into next steps.':'Your next move, already in sight.',

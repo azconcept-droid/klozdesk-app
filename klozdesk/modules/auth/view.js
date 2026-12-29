@@ -48,6 +48,7 @@
           passLabel:s.authPassVisible?'Hide password':'Show password',
           passAuto:signin?'current-password':'new-password',
           passHint:signin?'Enter your password':'Create a password',
+          passOk:(s.authPassword || '').length >= 8,
           togglePass:()=>this.setState({authPassVisible:!s.authPassVisible}),
           error:s.authError,field:s.authError?s.authField:'',
           headline:signup?'Turn conversations into next steps.':'Your next move, already in sight.',

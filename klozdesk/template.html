@@ -341,12 +341,12 @@ i[class*="hgi-"]{display:inline-flex;align-items:center;justify-content:center;l
   <div ref="{{ rootRef }}" class="entry" data-mode="{{ auth.mode }}">
     <main>
       <header><img src="assets/klozdesk-icon-brand.png" alt="" width="36" height="36">Klozdesk</header>
-      <form sc-camel-on-submit="{{ auth.submit }}" data-invalid="{{ auth.field }}">
+      <form sc-camel-on-submit="{{ auth.submit }}" data-invalid="{{ auth.field }}" novalidate>
         <img class="entry-art" src="{{ auth.art }}" alt="">
         <h1 aria-live="polite">{{ auth.title }}</h1>
         <p>{{ auth.sub }}</p>
-        <sc-if value="{{ auth.invite }}"><p>Use the email address your teammate invited.</p></sc-if>
-        <sc-if value="{{ authNotice }}"><p role="status">{{ authNotice }}</p></sc-if>
+        <sc-if value="{{ auth.invite }}"><div class="entry-banner"><i class="hgi-stroke hgi-mail-01" aria-hidden="true"></i><span>Use the email address your teammate invited.</span></div></sc-if>
+        <sc-if value="{{ authNotice }}"><div class="entry-status" role="status"><i class="hgi-stroke hgi-checkmark-circle-02" aria-hidden="true"></i><span>{{ authNotice }}</span></div></sc-if>
         <sc-if value="{{ auth.signup }}"><label>Full name<input name="name" autocomplete="name" placeholder="Amaka Okafor" value="{{ authName }}" sc-camel-on-change="{{ onAuthName }}"></label></sc-if>
         <sc-if value="{{ auth.showEmail }}"><label>Work email<input name="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@company.com" value="{{ authEmail }}" sc-camel-on-change="{{ onAuthEmail }}"></label></sc-if>
         <sc-if value="{{ auth.showPass }}">
@@ -357,7 +357,7 @@ i[class*="hgi-"]{display:inline-flex;align-items:center;justify-content:center;l
             <input id="entry-pass" type="{{ auth.passType }}" name="password" aria-label="Password" autocomplete="{{ auth.passAuto }}" value="{{ authPassword }}" sc-camel-on-change="{{ onAuthPassword }}" placeholder="{{ auth.passHint }}">
             <button type="button" aria-label="{{ auth.passLabel }}" sc-camel-on-click="{{ auth.togglePass }}"><i class="hgi-stroke {{ auth.passIcon }}" aria-hidden="true"></i></button>
           </div>
-          <sc-if value="{{ auth.hint }}"><small>Use at least 8 characters.</small></sc-if>
+          <sc-if value="{{ auth.hint }}"><small class="entry-hint" data-ok="{{ auth.passOk }}">Use at least 8 characters.</small></sc-if>
         </sc-if>
         <div class="entry-feedback" role="alert">{{ auth.error }}</div>
         <button type="submit" disabled="{{ authBusy }}">{{ auth.cta }} <span aria-hidden="true">→</span></button>
@@ -365,7 +365,7 @@ i[class*="hgi-"]{display:inline-flex;align-items:center;justify-content:center;l
         <div class="entry-switch">{{ auth.footNote }} <button type="button" disabled="{{ authBusy }}" sc-camel-on-click="{{ auth.footAction }}">{{ auth.footCta }}</button>
         <sc-if value="{{ auth.sent }}"><button type="button" sc-camel-on-click="{{ auth.back }}">Back to sign in</button></sc-if></div>
       </form>
-      <footer>© 2026 Klozdesk<a href="https://klozdesk.com/legal/privacy-policy/">Privacy</a><a href="https://klozdesk.com/legal/terms-of-service/">Terms</a><a href="/support/">Support</a></footer>
+      <footer>© 2026 Klozdesk<a href="https://klozdesk.com/legal/privacy-policy/" target="_blank" rel="noopener">Privacy</a><a href="https://klozdesk.com/legal/terms-of-service/" target="_blank" rel="noopener">Terms</a><a href="/support/">Support</a></footer>
     </main>
     <aside aria-label="Example Kloza briefing">
       <div><strong>✦　MEET KLOZA</strong><h2>{{ auth.headline }}</h2><p>{{ auth.caption }}</p></div>

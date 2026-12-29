@@ -126,10 +126,38 @@
 .entry-switch {
   font-size: 14px;
 }
+.entry-banner,
+.entry-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+.entry-banner {
+  background: color-mix(in srgb, var(--kd-primary, #6e3ff3) 8%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--kd-primary, #6e3ff3) 22%, transparent);
+  color: #3f2885;
+}
+.entry-status {
+  background: var(--kd-status-success-soft, rgba(31, 193, 107, 0.12));
+  border: 1px solid color-mix(in srgb, var(--kd-status-success, #1fc16b) 35%, transparent);
+  color: #166534;
+}
+.entry-banner i,
+.entry-status i {
+  font-size: 16px;
+  flex: none;
+}
 .entry-secret {
   position: relative;
+  margin-top: 7px;
 }
 .entry-secret input {
+  margin-top: 0;
   padding-right: 52px;
 }
 .entry-secret button {
@@ -138,23 +166,35 @@
   top: 0;
   width: 50px;
   height: 52px;
+  display: grid;
+  place-items: center;
   font-size: 20px;
   color: #696475;
+  text-decoration: none;
+}
+.entry-secret button:hover {
+  text-decoration: none;
+  color: #19181d;
 }
 .entry small {
   display: block;
   margin-top: 6px;
 }
+.entry .entry-hint[data-ok="true"] {
+  color: var(--kd-status-success, #1fc16b);
+  font-weight: 500;
+}
 .entry-feedback {
   min-height: 26px;
-  color: #ac282e;
+  color: var(--kd-status-error, #fb3748);
   font-size: 14px;
-  padding: 3px 0;
+  font-weight: 500;
+  padding: 4px 0;
 }
 .entry [data-invalid="name"] input[name="name"],
 .entry [data-invalid="email"] input[name="email"],
 .entry [data-invalid="password"] input[name="password"] {
-  border-color: #bf4343;
+  border-color: var(--kd-status-error, #fb3748);
 }
 .entry button[type="submit"] {
   display: flex;
@@ -162,7 +202,7 @@
   justify-content: center;
   gap: 12px;
   border-radius: 12px;
-  background: #171619;
+  background: var(--scouts-action-primary, #141416);
   color: white;
   height: 52px;
   width: 100%;
@@ -172,7 +212,7 @@
   text-decoration: none;
 }
 .entry button[type="submit"]:hover {
-  background: #39295a;
+  background: var(--scouts-action-primary-hover, #27272a);
 }
 .entry button:disabled {
   opacity: 0.68;
@@ -255,13 +295,13 @@
   height: 8px;
   flex: none;
   border-radius: 50%;
-  background: #8252e3;
+  background: var(--kd-primary, #6e3ff3);
 }
 .entry-item + .entry-item:before {
-  background: #e59e33;
+  background: var(--kd-status-pending, #fa7319);
 }
 .entry-item + .entry-item + .entry-item:before {
-  background: #24a478;
+  background: var(--kd-status-success, #1fc16b);
 }
 .entry section > small {
   margin-top: 12px;
